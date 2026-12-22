@@ -168,7 +168,16 @@ for (const s of extraSchemas) {
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="google-site-verification" content="1UpZueBq_tA17FLBDk_e3oI1SHn6b2GQexb3dJDVSJs" />
     {noindex && <meta name="robots" content="noindex, follow" />}
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-C4C997XDJP"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-C4C997XDJP');
+    </script>
 
     <meta property="og:type" content={isBlogPost ? 'article' : 'website'} />
     <meta property="og:title" content={title} />
