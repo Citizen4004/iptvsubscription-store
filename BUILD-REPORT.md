@@ -259,7 +259,9 @@ Evidence used: `REFERENCE-AUDIT.md` (full 34-page live audit), `reference-main-k
 - [x] WhatsApp-only contact verified: **0 `mailto:` links**, **0 contact forms**, **0 wrong `wa.me` numbers**
 - [x] Single Standard/Premium pricing switcher; multi-device table stops at 5 devices
 - [x] 404 page exists (`/404.html`)
-- [ ] HTTPS enforced, GSC + GA4 connected, live domain deployed (requires production hosting) — **Live HTTPS (`301` HTTP→HTTPS & `www`→apex) + GitHub Pages deployed (`https://iptvsubscription.store/`). Live Lighthouse: 100 / 95 / 100 / 100. 63/63 sitemap URLs HTTP 200. Pending: Google Search Console verification/sitemap submission + GA4 Measurement ID (`G-XXXXXXXXXX`).**
+- [x] HTTPS enforced, live domain deployed (`https://iptvsubscription.store/` with `301` HTTP→HTTPS & `www`→apex). Live Lighthouse: **100 / 95 / 100 / 100**. **63/63** sitemap URLs HTTP 200.
+- [x] Google Search Console: **Ownership verified** (HTML tag `1UpZueBq_tA17FLBDk_e3oI1SHn6b2GQexb3dJDVSJs`) + **`/sitemap.xml` submitted (`Success`, Last read `Dec 22, 2026`)**. *Note: Clicking "Request indexing" hit a human verification challenge on `/`; finish Request Indexing manually for `/`, `/pricing/`, `/about-us/`, and `/chat/`.*
+- [x] Google Analytics (GA4): Property `iptvsubscription.store` created (`G-C4C997XDJP`), **verified firing live** in GA4 Realtime (`gtag/js` HTTP `200`, `/g/collect` HTTP `204`, active users `1`, `page_view: 3`, `user_engagement: 2`, `scroll: 1`, `session_start: 1`).
 - [x] Lighthouse audit passed (all categories >= 90 on live `https://iptvsubscription.store/`): **Performance 100 | Accessibility 95 | Best Practices 100 | SEO 100**
 
 ## 5. Scaled Content Abuse Mitigation & Staggered Indexing Plan
