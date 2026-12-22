@@ -1,0 +1,196 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Breadcrumbs, { type BreadcrumbItem } from '../components/Breadcrumbs.astro';
+import WhatsAppFloat from '../components/WhatsAppFloat.astro';
+import { SITE } from '../data/site';
+
+interface FaqSchemaItem {
+  question: string;
+  answer: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  isHome?: boolean;
+  isBlogPost?: boolean;
+  datePublished?: string;
+  dateModified?: string;
+  breadcrumbs?: BreadcrumbItem[];
+  faqs?: FaqSchemaItem[];
+  extraSchemas?: Record<string, unknown>[];
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description,
+  canonicalPath = Astro.url.pathname,
+  isHome = false,
+  isBlogPost = false,
+  datePublished,
+  dateModified = SITE.lastUpdated,
+  breadcrumbs = [],
+  faqs = [],
+  extraSchemas = [],
+  noindex = false,
+} = Astro.props;
+
+const normalizedPath = canonicalPath.endsWith('/') ? canonicalPath : `${canonicalPath}/`;
+const canonicalUrl = `${SITE.domain}${normalizedPath === '//' ? '/' : normalizedPath}`;
+
+const orgSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': `${SITE.domain}/#organization`,
+  name: SITE.name,
+  url: `${SITE.domain}/`,
+  logo: `${SITE.domain}/favicon.svg`,
+  description: SITE.description,
+  email: SITE.email,
+  telephone: SITE.phoneDisplay,
+  areaServed: {
+    '@type': 'Country',
+    name: SITE.areaServed,
+  },
+  contactPoint: {
+    '@type': 'ContactPoint',
+    telephone: SITE.phoneDisplay,
+    contactType: 'customer support',
+    areaServed: 'US',
+    availableLanguage: ['English'],
+  },
+};
+
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${SITE.domain}/#website`,
+  name: SITE.name,
+  url: `${SITE.domain}/`,
+  publisher: { '@id': `${SITE.domain}/#organization` },
+  potentialAction: {
+    '@type': 'SearchAction',
+    target: `${SITE.domain}/search/?q={search_term_string}`,
+    'query-input': 'required name=search_term_string',
+  },
+};
+
+const schemas: Record<string, unknown>[] = [orgSchema, websiteSchema];
+
+if (!isBlogPost) {
+  schemas.push({
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    '@id': `${canonicalUrl}#webpage`,
+    url: canonicalUrl,
+    name: title,
+    description,
+    inLanguage: SITE.lang,
+    isPartOf: { '@id': `${SITE.domain}/#website` },
+    about: { '@id': `${SITE.domain}/#organization` },
+    publisher: { '@id': `${SITE.domain}/#organization` },
+    dateModified,
+  });
+} else {
+  schemas.push({
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    '@id': `${canonicalUrl}#article`,
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': canonicalUrl,
+    },
+    headline: title,
+    description,
+    inLanguage: SITE.lang,
+    datePublished: datePublished || dateModified,
+    dateModified,
+    author: {
+      '@type': 'Organization',
+      name: SITE.name,
+      url: `${SITE.domain}/`,
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: SITE.name,
+      url: `${SITE.domain}/`,
+      logo: {
+        '@type': 'ImageObject',
+        url: `${SITE.domain}/favicon.svg`,
+      },
+    },
+  });
+}
+
+if (!isHome && breadcrumbs.length > 0) {
+  schemas.push({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: breadcrumbs.map((item, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: item.name,
+      item: item.href ? `${SITE.domain}${item.href.endsWith('/') ? item.href : `${item.href}/`}` : canonicalUrl,
+    })),
+  });
+}
+
+if (faqs.length > 0) {
+  schemas.push({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.answer,
+      },
+    })),
+  });
+}
+
+for (const s of extraSchemas) {
+  schemas.push(s);
+}
+---
+
+<!doctype html>
+<html lang={SITE.lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+
+    <meta property="og:type" content={isBlogPost ? 'article' : 'website'} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    {schemas.map((schema) => (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))}
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <Header currentPath={normalizedPath} />
+    {!isHome && breadcrumbs.length > 0 && <Breadcrumbs items={breadcrumbs} />}
+    <main id="main-content">
+      <slot />
+    </main>
+    <Footer />
+    <WhatsAppFloat />
+  </body>
+</html>

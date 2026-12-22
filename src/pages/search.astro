@@ -1,0 +1,137 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { BLOG_CATEGORIES, waSupportUrl } from '../data/site';
+
+const allPosts = await getCollection('blog');
+const searchItems = allPosts.map((p) => ({
+  title: p.data.title,
+  url: `/blog/${p.id}/`,
+  description: p.data.description,
+  category: p.data.category,
+  keyword: p.data.targetKeyword,
+}));
+
+const title = 'Search IPTV Guides, Apps & Troubleshooting | Library';
+const description =
+  'Search the IPTV Subscription guide library for setup checklists, app comparisons, buffering fixes, EPG tips, and plan comparison articles.';
+
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Search' },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/search/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section section-tight">
+    <div class="container">
+      <span class="eyebrow">Guide Finder</span>
+      <h1>Search IPTV Guides, Setup Tutorials, and Plan Resources</h1>
+      <div class="takeaway-box">
+        <p>
+          Use this search page to quickly locate IPTV Subscription tutorials, app recommendations, troubleshooting steps, and plan comparisons across our entire article library.
+        </p>
+      </div>
+
+      <div class="search-form-card mt-3" style="max-width: 720px;">
+        <label for="guideSearchInput" class="visually-hidden">Search IPTV guides</label>
+        <input
+          id="guideSearchInput"
+          class="search-input"
+          type="search"
+          placeholder="Search by topic, device, or error (e.g., buffering, EPG, Firestick, 4K)..."
+        />
+        <button id="guideSearchBtn" type="button" class="search-btn">Search</button>
+      </div>
+
+      <div id="searchStatus" class="text-muted mt-2" style="font-size: 0.92rem;">
+        Showing {searchItems.length} guides.
+      </div>
+
+      <div id="searchResults" class="grid-3 mt-2">
+        {searchItems.slice(0, 12).map((item) => (
+          <article class="card">
+            <span class="status-pill mb-1" style="font-size: 0.72rem;">
+              {item.category.replace('-', ' ')}
+            </span>
+            <h2 style="font-size: 1.08rem;">
+              <a href={item.url} style="color: var(--ink);">{item.title}</a>
+            </h2>
+            <p class="text-muted" style="font-size: 0.9rem;">{item.description}</p>
+            <a class="btn btn-dark btn-sm" href={item.url}>Read guide</a>
+          </article>
+        ))}
+      </div>
+
+      <h2 class="mt-3">Browse by topic cluster</h2>
+      <div class="category-pills mt-2">
+        {BLOG_CATEGORIES.map((cat) => (
+          <a class="category-pill" href={`/blog/category/${cat.slug}/`}>
+            {cat.name}
+          </a>
+        ))}
+      </div>
+
+      <p class="mt-2">
+        Cannot find the answer you need? Explore our <a href="/pricing/">Standard and Premium plans</a>, visit the <a href="/apps/">apps guide</a>, or message our team directly on <a href={waSupportUrl()} rel="noopener noreferrer" target="_blank">WhatsApp support</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<script define:vars={{ searchItems }}>
+  const input = document.getElementById('guideSearchInput');
+  const btn = document.getElementById('guideSearchBtn');
+  const status = document.getElementById('searchStatus');
+  const container = document.getElementById('searchResults');
+
+  function render(query) {
+    const q = (query || '').trim().toLowerCase();
+    const matches = q
+      ? searchItems.filter((it) =>
+          (it.title + ' ' + it.description + ' ' + it.category + ' ' + it.keyword)
+            .toLowerCase()
+            .includes(q)
+        )
+      : searchItems.slice(0, 18);
+
+    if (status) {
+      status.textContent = q
+        ? `Found ${matches.length} guide${matches.length === 1 ? '' : 's'} matching "${query}".`
+        : `Showing ${matches.length} of ${searchItems.length} guides.`;
+    }
+
+    if (!container) return;
+    if (matches.length === 0) {
+      container.innerHTML =
+        '<div class="card"><p class="mb-0">No guides matched that search. Try simpler terms like <strong>EPG</strong>, <strong>buffering</strong>, <strong>Firestick</strong>, or <strong>plan</strong>.</p></div>';
+      return;
+    }
+
+    container.innerHTML = matches
+      .map(
+        (item) => `
+      <article class="card">
+        <span class="status-pill mb-1" style="font-size: 0.72rem;">${item.category.replace('-', ' ')}</span>
+        <h2 style="font-size: 1.08rem;"><a href="${item.url}" style="color: var(--ink);">${item.title}</a></h2>
+        <p class="text-muted" style="font-size: 0.9rem;">${item.description}</p>
+        <a class="btn btn-dark btn-sm" href="${item.url}">Read guide</a>
+      </article>`
+      )
+      .join('');
+  }
+
+  const params = new URLSearchParams(window.location.search);
+  const initialQ = params.get('q') || '';
+  if (input && initialQ) {
+    input.value = initialQ;
+    render(initialQ);
+  }
+  input?.addEventListener('input', () => render(input.value));
+  btn?.addEventListener('click', () => render(input?.value || ''));
+</script>

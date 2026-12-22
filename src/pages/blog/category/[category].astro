@@ -1,0 +1,92 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { BLOG_CATEGORIES, SITE } from '../../../data/site';
+
+export async function getStaticPaths() {
+  return BLOG_CATEGORIES.map((cat) => ({
+    params: { category: cat.slug },
+    props: { category: cat },
+  }));
+}
+
+const { category } = Astro.props;
+const allPosts = await getCollection('blog');
+const posts = allPosts
+  .filter((p) => p.data.category === category.slug)
+  .sort((a, b) => new Date(b.data.dateModified).getTime() - new Date(a.data.dateModified).getTime());
+
+const title = `${category.name} | IPTV Subscription Guides Hub`;
+const description = `${category.description} Browse ${posts.length} articles in the ${category.name} cluster from IPTV Subscription.`;
+
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Blog', href: '/blog/' },
+  { name: category.name },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath={`/blog/category/${category.slug}/`}
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section section-tight">
+    <div class="container">
+      <span class="eyebrow">Topic Cluster</span>
+      <h1>{category.name}: IPTV Guides and Tutorials</h1>
+      <div class="takeaway-box">
+        <p>
+          {category.description} Written for US viewers comparing IPTV players, solving playback errors, or picking between Standard and Premium plans.
+        </p>
+      </div>
+
+      <div class="category-pills">
+        <a class="category-pill" href="/blog/">All Guides ({allPosts.length})</a>
+        {BLOG_CATEGORIES.map((cat) => {
+          const count = allPosts.filter((p) => p.data.category === cat.slug).length;
+          return (
+            <a
+              class={`category-pill ${cat.slug === category.slug ? 'active' : ''}`}
+              href={`/blog/category/${cat.slug}/`}
+            >
+              {cat.name} ({count})
+            </a>
+          );
+        })}
+      </div>
+
+      {posts.length === 0 ? (
+        <div class="card">
+          <p class="mb-0">
+            New articles for this cluster are on the way. Browse <a href="/blog/">all published guides</a> or explore <a href="/pricing/">our pricing plans</a>.
+          </p>
+        </div>
+      ) : (
+        <div class="grid-3">
+          {posts.map((post) => (
+            <article class="blog-card">
+              <div class="blog-card-thumb">
+                <span class="status-pill mb-0" style="align-self: flex-start; font-size: 0.72rem;">
+                  {category.name}
+                </span>
+                <span style="font-size: 0.85rem; font-weight: 800; color: var(--violet);">
+                  {SITE.name}
+                </span>
+              </div>
+              <div class="blog-card-body">
+                <div class="blog-card-meta">Updated {post.data.dateModified}</div>
+                <h2>
+                  <a href={`/blog/${post.id}/`} style="color: var(--ink);">{post.data.title}</a>
+                </h2>
+                <p>{post.data.description}</p>
+                <a class="btn btn-dark btn-sm" href={`/blog/${post.id}/`}>Read guide</a>
+              </div>
+            </article>
+          ))}
+        </div>
+      )}
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,136 @@
+---
+import { PLANS, waPlanUrl } from '../data/site';
+
+interface Props {
+  defaultPlan?: 'standard' | 'premium';
+  heading?: string;
+  subheading?: string;
+  showId?: string;
+}
+
+const {
+  defaultPlan = 'standard',
+  heading = 'IPTV subscription plans and pricing',
+  subheading = 'Switch between Standard and Premium to compare 1-device pricing and multi-device rates for up to 5 simultaneous screens.',
+  showId = 'pricing',
+} = Astro.props;
+
+const planList = [PLANS.standard, PLANS.premium];
+---
+
+<section class="section section-subtle" id={showId} aria-labelledby={`${showId}-heading`}>
+  <div class="container">
+    <div class="pricing-header">
+      <span class="eyebrow">Transparent USD Pricing</span>
+      <h2 id={`${showId}-heading`}>{heading}</h2>
+      <p class="text-muted mb-0">{subheading}</p>
+    </div>
+
+    <div class="plan-switcher-wrap">
+      <div class="plan-switcher" role="group" aria-label="Select IPTV plan tier">
+        <button
+          type="button"
+          class="plan-switch-btn"
+          data-plan-toggle="standard"
+          aria-pressed={defaultPlan === 'standard' ? 'true' : 'false'}
+        >
+          Standard
+        </button>
+        <button
+          type="button"
+          class="plan-switch-btn"
+          data-plan-toggle="premium"
+          aria-pressed={defaultPlan === 'premium' ? 'true' : 'false'}
+        >
+          Premium
+        </button>
+      </div>
+    </div>
+
+    {planList.map((plan) => (
+      <div
+        class="plan-panel"
+        data-plan-panel={plan.id}
+        hidden={plan.id !== defaultPlan}
+      >
+        <div class="plan-meta-bar">
+          <div>
+            <h3 style="margin-bottom: 0.2rem;">{plan.name} Plan</h3>
+            <p class="text-muted mb-0" style="font-size: 0.92rem;">{plan.tagline}</p>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; font-size: 0.88rem; font-weight: 700; color: var(--ink);">
+            <span>{plan.channelCount} Channels</span>
+            <span>&middot;</span>
+            <span>{plan.vodCount} VODs</span>
+            <span>&middot;</span>
+            <span>{plan.quality}</span>
+          </div>
+        </div>
+
+        <div class="grid-4">
+          {plan.durations.map((row) => (
+            <article class={`plan-card ${row.isBestValue ? 'plan-card-best' : ''}`}>
+              <div>
+                <span class={`plan-badge ${row.badge.startsWith('SAVE') ? 'plan-badge-save' : ''}`}>
+                  {row.badge}
+                </span>
+                {row.isBestValue && (
+                  <span class="plan-badge plan-badge-best">BEST VALUE</span>
+                )}
+              </div>
+              <h3 style="font-size: 1.1rem; margin-bottom: 0.35rem;">{row.duration}</h3>
+              <div class="plan-price">${row.prices[0].toFixed(2)}</div>
+              <div class="plan-per-month">
+                {row.perMonth ? `${row.perMonth} equivalent (1 device)` : '1 device · no long-term lock'}
+              </div>
+
+              <ul class="feature-list">
+                {plan.features.map((feat) => (
+                  <li>
+                    <span class="feature-check" aria-hidden="true">&#10003;</span>
+                    <span>{feat}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <a
+                class={`btn btn-sm btn-block ${row.isBestValue ? 'btn-primary' : 'btn-dark'}`}
+                href={waPlanUrl(row.duration, plan.name, 1)}
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                Order via WhatsApp
+              </a>
+            </article>
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll('.plan-switcher').forEach((switcher) => {
+    const container = switcher.closest('section');
+    if (!container) return;
+    const buttons = switcher.querySelectorAll('[data-plan-toggle]');
+    const panels = container.querySelectorAll('[data-plan-panel]');
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-plan-toggle');
+        buttons.forEach((b) => {
+          b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+        });
+        panels.forEach((panel) => {
+          const isMatch = panel.getAttribute('data-plan-panel') === target;
+          if (isMatch) {
+            panel.removeAttribute('hidden');
+          } else {
+            panel.setAttribute('hidden', '');
+          }
+        });
+      });
+    });
+  });
+</script>

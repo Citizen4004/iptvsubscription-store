@@ -1,0 +1,101 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE, waSupportUrl } from '../data/site';
+
+const title = 'IPTV Affiliate & Referral Program | Partner With Us';
+const description =
+  'Join the IPTV Subscription referral program via WhatsApp to share Standard and Premium US streaming plans with friends, viewers, and communities.';
+
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Affiliate Program' },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/affiliate/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section section-tight">
+    <div class="container">
+      <span class="eyebrow">Partner Program</span>
+      <h1>IPTV Subscription Affiliate and Referral Program Overview</h1>
+      <div class="takeaway-box">
+        <p>
+          This page explains how existing customers, bloggers, and tech reviewers can partner with IPTV Subscription via WhatsApp at {SITE.phoneDisplay} to refer new US subscribers to our Standard and Premium plans.
+        </p>
+      </div>
+
+      <div class="grid-3 mt-3">
+        <div class="card">
+          <h2>1. Reach Out on WhatsApp</h2>
+          <p class="text-muted mb-0">
+            Message our team at {SITE.phoneDisplay} and introduce how you plan to recommend IPTV Subscription—whether to friends, a website audience, or device setup groups.
+          </p>
+        </div>
+        <div class="card">
+          <h2>2. Share Straightforward Plans</h2>
+          <p class="text-muted mb-0">
+            Point referrals directly to our transparent <a href="/pricing/">Standard and Premium pricing</a> so they know upfront USD costs for 1 to 5 devices plus the free trial option.
+          </p>
+        </div>
+        <div class="card">
+          <h2>3. Direct Partner Coordination</h2>
+          <p class="text-muted mb-0">
+            We confirm referral tracking details and payout arrangements directly over WhatsApp without complex dashboards or hidden minimum lock-ins.
+          </p>
+        </div>
+      </div>
+
+      <h2 class="mt-3">Why partners prefer straightforward IPTV plans</h2>
+      <p>
+        Recommending a streaming service works best when viewers can test before paying and see exact USD pricing on one page. Our free trial lowers friction for hesitant buyers, and our <a href="/apps/">apps guide</a> and <a href="/blog/">troubleshooting library</a> reduce the setup questions you would otherwise have to answer yourself.
+      </p>
+      <p>
+        If you want to learn about partner terms before sharing, open a conversation via <a href={waSupportUrl()} rel="noopener noreferrer" target="_blank">WhatsApp support</a> and tell us a bit about your audience.
+      </p>
+
+      <h2 class="mt-3">Who makes a strong fit for our referral program?</h2>
+      <p>
+        Our referral approach works cleanly for anyone who already helps friends, readers, or community members choose streaming setups without pushy sales tactics:
+      </p>
+      <ul>
+        <li><strong>Cord-cutting guides and tech blogs:</strong> Writers publishing Firestick, Google TV, Apple TV, or Smart TV tutorials who want transparent USD plans their readers can verify immediately.</li>
+        <li><strong>Device setup helpers:</strong> Local installers or tech-savvy friends who configure home streaming boxes and prefer sending people to a service with clear multi-device pricing (1 to 5 screens) and a real free trial.</li>
+        <li><strong>Satisfied household subscribers:</strong> Active Standard or Premium viewers who occasionally recommend reliable alternatives to cable TV inside family or neighborhood chats.</li>
+      </ul>
+
+      <h2 class="mt-3">Program expectations and honest promotion rules</h2>
+      <p>
+        We ask every partner to describe IPTV Subscription accurately using real facts published on this website: Standard offers +17K worldwide channels and +100K VODs in FHD &amp; HD starting at $13.99/mo, and Premium offers +33K channels and +120K VODs in 4K, FHD &amp; HD starting at $16.99/mo. Do not invent fake "Verified" badges, fabricated reviews, unbacked uptime guarantees, or unofficial discount codes. Honest recommendations convert better over time and keep customer trust intact.
+      </p>
+      <p>
+        Ready to discuss referral tracking or ask how payouts are handled? Reach out directly at {SITE.phoneDisplay} over WhatsApp—no lengthy application forms required. You can also review our <a href="/about-us/">company overview</a> and <a href="/blog/">educational guide library</a> before sharing.
+      </p>
+
+      <h2 class="mt-3">Helpful details to include in your partner inquiry</h2>
+      <p>
+        When messaging our team on WhatsApp about referrals, sharing three brief details speeds up onboarding:
+      </p>
+      <ul>
+        <li><strong>Where you share recommendations:</strong> A cord-cutting blog, YouTube setup channel, local tech help service, or direct word-of-mouth referrals.</li>
+        <li><strong>Typical audience setup:</strong> Whether your readers mostly use Firestick, Google TV, Apple TV, Samsung/LG Smart TVs, or MAG boxes.</li>
+        <li><strong>Estimated monthly referral volume:</strong> Helps our team structure a clear, straightforward tracking process inside your WhatsApp thread.</li>
+      </ul>
+      <p>
+        Because we handle both customer onboarding and partner coordination directly over WhatsApp, questions about pending referrals or plan availability get straight answers without waiting on third-party affiliate networks.
+      </p>
+
+      <div class="btn-row mt-2">
+        <a class="btn btn-primary" href={waSupportUrl()} rel="noopener noreferrer" target="_blank">
+          Inquire About Partner Terms
+        </a>
+        <a class="btn btn-outline" href="/compare/">
+          Review Plans You Can Share
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

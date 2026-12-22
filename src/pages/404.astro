@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { waSupportUrl } from '../data/site';
+
+const title = 'Page Not Found | IPTV Subscription';
+const description = 'The page you requested could not be found. Browse IPTV Subscription plans, apps, setup guides, or message us on WhatsApp.';
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/404/" noindex={true}>
+  <section class="section text-center">
+    <div class="container" style="max-width: 640px;">
+      <span class="eyebrow">404 Error</span>
+      <h1>We could not find that page</h1>
+      <div class="takeaway-box" style="text-align: left;">
+        <p>
+          That URL may have moved or been mistyped. Use the links below to return to our IPTV Subscription pricing plans, app recommendations, or guide library.
+        </p>
+      </div>
+      <div class="btn-row" style="justify-content: center;">
+        <a class="btn btn-primary" href="/">Go to Homepage</a>
+        <a class="btn btn-dark" href="/pricing/">View Pricing Plans</a>
+        <a class="btn btn-outline" href="/blog/">Browse Guides</a>
+        <a class="btn btn-outline" href={waSupportUrl()} rel="noopener noreferrer" target="_blank">WhatsApp Support</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

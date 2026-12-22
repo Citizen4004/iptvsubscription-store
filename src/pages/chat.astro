@@ -1,0 +1,110 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE, waSupportUrl, waTrialUrl } from '../data/site';
+
+const title = 'Live Support Chat | IPTV Subscription on WhatsApp';
+const description =
+  'Reach IPTV Subscription support directly on WhatsApp at +1 (209) 755-9199 for instant activation, free trials, app setup, and troubleshooting help.';
+
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Support Chat' },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/chat/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section section-tight">
+    <div class="container">
+      <span class="eyebrow">Direct Human Assistance</span>
+      <h1>IPTV Subscription Live Support Chat on WhatsApp</h1>
+      <div class="takeaway-box">
+        <p>
+          This support hub connects US viewers directly to IPTV Subscription on WhatsApp at {SITE.phoneDisplay} for plan questions, free trial requests, instant activations, and technical troubleshooting—with no web forms or ticket queues.
+        </p>
+      </div>
+
+      <div class="grid-3 mt-3">
+        <div class="card card-accent">
+          <h2>New Free Trial</h2>
+          <p class="text-muted">
+            Want to test channel quality, EPG loading, and speed on your Smart TV or Firestick before buying? Start a pre-filled trial message.
+          </p>
+          <a class="btn btn-primary btn-sm" href={waTrialUrl()} rel="noopener noreferrer" target="_blank">
+            Request Free Trial
+          </a>
+        </div>
+        <div class="card">
+          <h2>Plan &amp; Order Questions</h2>
+          <p class="text-muted">
+            Unsure between Standard and Premium, or deciding between 1 and 5 simultaneous devices? Ask our team directly in chat.
+          </p>
+          <a class="btn btn-dark btn-sm" href={waSupportUrl()} rel="noopener noreferrer" target="_blank">
+            Chat on WhatsApp
+          </a>
+        </div>
+        <div class="card">
+          <h2>Setup &amp; Troubleshooting</h2>
+          <p class="text-muted">
+            Share your device model, player app name, and any error message you see. We help fix login typos, buffering, and EPG gaps.
+          </p>
+          <a class="btn btn-outline btn-sm" href={waSupportUrl()} rel="noopener noreferrer" target="_blank">
+            Get Setup Help
+          </a>
+        </div>
+      </div>
+
+      <h2 class="mt-3">What details help us resolve your question faster?</h2>
+      <p>
+        When messaging {SITE.phoneDisplay}, include three quick facts so we can skip back-and-forth questions:
+      </p>
+      <ul>
+        <li><strong>Your device:</strong> Amazon Firestick 4K, Samsung Smart TV, Apple TV, Android phone, MAG box, or computer.</li>
+        <li><strong>Your player app:</strong> TiviMate, IPTV Smarters Pro, IBO Player, VLC, Kodi, or another client.</li>
+        <li><strong>Your goal:</strong> Free trial, new Standard/Premium subscription, renewal, upgrade, or a specific playback issue.</li>
+      </ul>
+
+      <p>
+        Prefer to troubleshoot on your own first? Browse our <a href="/blog/category/troubleshooting/">troubleshooting guides</a>, check our <a href="/apps/">supported apps list</a>, or compare rates on the <a href="/pricing/">pricing page</a>.
+      </p>
+
+      <h2 class="mt-3">Common topics handled directly in WhatsApp support</h2>
+      <div class="grid-2 mt-2">
+        <div class="card-soft">
+          <h3>Free trials &amp; instant activations</h3>
+          <p class="mb-0 text-muted">
+            Request a free trial to check live channel stability during US evening hours, or confirm an order for Standard (+17K channels, FHD &amp; HD) or Premium (+33K channels, 4K/FHD/HD) across 1 to 5 simultaneous devices. We deliver M3U, Xtream Codes API, or MAG portal credentials right back inside the same conversation.
+          </p>
+        </div>
+        <div class="card-soft">
+          <h3>Renewals, upgrades &amp; format switches</h3>
+          <p class="mb-0 text-muted">
+            Message us a few days before your term expires to extend your active playlist without retyping URLs across living-room TVs. You can also upgrade from Standard to Premium, add extra screen slots up to 5 devices, or register a new MAG receiver MAC address.
+          </p>
+        </div>
+      </div>
+
+      <h2 class="mt-3">Why we do not use email forms or ticket portals</h2>
+      <p>
+        Email contact forms often lose troubleshooting context across spam filters, delayed threads, and missing screenshots. Keeping support strictly inside WhatsApp at {SITE.phoneDisplay} means your entire setup history—chosen plan, active devices, player app, and previous fixes—stays in one searchable thread on your phone. That turns routine fixes like clearing an invalid login typo, updating an EPG offset, or verifying a payment receipt into quick back-and-forth chats instead of multi-day waiting loops.
+      </p>
+      <p>
+        Note that every link and button across this website routes directly to our sole support channel at {SITE.phoneDisplay}. Always verify you are messaging the exact number listed here before sharing order details or payment confirmations.
+      </p>
+
+      <h2 class="mt-3">Quick self-checks before opening a troubleshooting chat</h2>
+      <p>
+        If a live channel stops playing unexpectedly, running three quick checks takes under two minutes and often restores video before you even send a message:
+      </p>
+      <ul>
+        <li><strong>Check active device count:</strong> On a 1-device plan, make sure a phone, tablet, or second TV is not running the same login simultaneously. Force-close unused apps and retry.</li>
+        <li><strong>Restart your streaming hardware:</strong> Unplug your Firestick, Smart TV, or router for 30 seconds to clear stale memory and wireless buffers.</li>
+        <li><strong>Test a second channel or app:</strong> If only one stream stalls while others play cleanly, include that exact channel name in your WhatsApp message so support can inspect that feed directly.</li>
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

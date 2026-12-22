@@ -1,0 +1,76 @@
+---
+import { SITE, NAV_LINKS, waSupportUrl, waTrialUrl } from '../data/site';
+
+interface Props {
+  currentPath?: string;
+}
+
+const { currentPath = '/' } = Astro.props;
+const supportHref = waSupportUrl();
+const trialHref = waTrialUrl();
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand-link" href="/" aria-label={`${SITE.name} home`}>
+      <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <rect width="32" height="32" rx="8" fill="#6d28d9"></rect>
+        <rect x="6" y="9" width="20" height="14" rx="2.5" stroke="#fff" stroke-width="2.2"></rect>
+        <path d="M13 13.5l6 2.5-6 2.5v-5z" fill="#fff"></path>
+        <path d="M12 26h8" stroke="#fff" stroke-width="2.2" stroke-linecap="round"></path>
+      </svg>
+      <span class="brand-wordmark">{SITE.name}</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Primary navigation">
+      {NAV_LINKS.map((link) => (
+        <a
+          href={link.href}
+          aria-current={currentPath === link.href ? 'page' : undefined}
+        >
+          {link.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="header-actions">
+      <a class="btn btn-outline btn-sm hide-mobile" href={supportHref} rel="noopener noreferrer" target="_blank">
+        WhatsApp
+      </a>
+      <a class="btn btn-dark btn-sm hide-mobile" href={trialHref} rel="noopener noreferrer" target="_blank">
+        Free Trial
+      </a>
+      <button
+        type="button"
+        class="mobile-menu-btn"
+        id="mobileMenuBtn"
+        aria-expanded="false"
+        aria-controls="mobileNav"
+      >
+        Menu
+      </button>
+    </div>
+  </div>
+
+  <nav id="mobileNav" class="mobile-nav" aria-label="Mobile navigation">
+    {NAV_LINKS.map((link) => (
+      <a href={link.href} aria-current={currentPath === link.href ? 'page' : undefined}>
+        {link.label}
+      </a>
+    ))}
+    <a href="/compare/">Compare Plans</a>
+    <a href="/chat/">WhatsApp Support</a>
+  </nav>
+</header>
+
+<script>
+  const btn = document.getElementById('mobileMenuBtn');
+  const nav = document.getElementById('mobileNav');
+  if (btn && nav) {
+    btn.addEventListener('click', () => {
+      const open = nav.classList.toggle('is-open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.textContent = open ? 'Close' : 'Menu';
+    });
+  }
+</script>

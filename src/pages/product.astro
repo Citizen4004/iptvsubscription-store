@@ -1,0 +1,84 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PricingSection from '../components/PricingSection.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import { waTrialUrl, waSupportUrl } from '../data/site';
+
+const title = 'IPTV Subscription Options | Standard & Premium Overview';
+const description =
+  'Explore our two IPTV subscription options for US viewers: Standard (+17K channels, FHD/HD) and Premium (+33K channels, 4K) with free trial via WhatsApp.';
+
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Plans' },
+];
+
+const faqs = [
+  {
+    question: 'Why do you offer two plans instead of confusing tiers?',
+    answer:
+      'Offering Standard and Premium keeps the decision straightforward. Standard covers FHD & HD viewers with +17K channels and +100K VODs, while Premium covers 4K viewers with +33K channels and +120K VODs. Both share identical uptime, EPG, and format support.',
+  },
+  {
+    question: 'Do both plans work worldwide when traveling?',
+    answer:
+      'Yes. Worldwide Access is included on both Standard and Premium, so you can load your subscription on a laptop, phone, or travel streaming stick when away from home.',
+  },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/product/"
+  breadcrumbs={breadcrumbs}
+  faqs={faqs}
+>
+  <section class="section section-tight">
+    <div class="container">
+      <span class="eyebrow">Two Focused Plans</span>
+      <h1>IPTV Subscription Options Built for Clarity and Value</h1>
+      <div class="takeaway-box">
+        <p>
+          This overview explains both IPTV Subscription products—Standard and Premium—for US viewers comparing live channel counts, VOD libraries, video resolution, and simultaneous screen options before ordering via WhatsApp.
+        </p>
+      </div>
+      <div class="grid-2 mt-3">
+        <article class="card">
+          <span class="plan-badge">Starting from $13.99/mo</span>
+          <h2>Standard IPTV Subscription</h2>
+          <p>
+            Built for dependable daily TV on HD and 1080p screens. Includes +17K worldwide channels, +100K movies and TV shows, AntiFreeze Technology, TV Guide (EPG), M3U &amp; MAG format support, and 99% uptime servers.
+          </p>
+          <div class="btn-row">
+            <a class="btn btn-dark btn-sm" href="/standard/">View Standard Details</a>
+            <a class="btn btn-outline btn-sm" href="/compare/">Compare Tiers</a>
+          </div>
+        </article>
+        <article class="card card-accent">
+          <span class="plan-badge plan-badge-save">4K · +33K Channels</span>
+          <h2>Premium IPTV Subscription</h2>
+          <p>
+            Built for 4K TV owners and households wanting our widest selection. Includes +33K worldwide channels, +120K movies and TV shows, 4K, FHD &amp; HD streams, AntiFreeze Technology, EPG, and instant activation.
+          </p>
+          <div class="btn-row">
+            <a class="btn btn-primary btn-sm" href="/premium/">View Premium Details</a>
+            <a class="btn btn-outline btn-sm" href={waTrialUrl()} rel="noopener noreferrer" target="_blank">Free Trial</a>
+          </div>
+        </article>
+      </div>
+
+      <p class="mt-3">
+        Every subscription works with popular third-party players covered on our <a href="/apps/">apps and player page</a>. Still deciding between durations or device counts? Read <a href="/blog/how-to-choose-the-best-iptv-subscription-plan/">how to choose an IPTV subscription plan</a> or chat with us via <a href={waSupportUrl()} rel="noopener noreferrer" target="_blank">WhatsApp support</a>.
+      </p>
+    </div>
+  </section>
+
+  <PricingSection defaultPlan="standard" />
+
+  <section class="section">
+    <div class="container">
+      <FaqAccordion heading="Product overview questions" items={faqs} />
+    </div>
+  </section>
+</BaseLayout>

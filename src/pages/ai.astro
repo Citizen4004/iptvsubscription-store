@@ -1,0 +1,90 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { waSupportUrl, waTrialUrl } from '../data/site';
+
+const title = 'IPTV Guide Assistant | Quick Answers & Plan Finder';
+const description =
+  'Use the IPTV Subscription guide assistant to quickly jump to the right plan, device player app, free trial, or troubleshooting fix for US viewers.';
+
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'IPTV Guide Assistant' },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/ai/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section section-tight">
+    <div class="container">
+      <span class="eyebrow">Quick Decision Hub</span>
+      <h1>IPTV Guide Assistant: Fast Answers for Plans, Apps &amp; Fixes</h1>
+      <div class="takeaway-box">
+        <p>
+          This assistant page routes US viewers straight to the exact plan, player recommendation, or troubleshooting tutorial they need based on their TV setup, household screen count, or playback issue.
+        </p>
+      </div>
+
+      <div class="grid-2 mt-3">
+        <div class="card">
+          <h2>Which plan fits me?</h2>
+          <ul class="mt-1">
+            <li><strong>Budget &amp; 1080p TVs:</strong> Choose <a href="/standard/">Standard ($13.99/mo · +17K channels · FHD/HD)</a>.</li>
+            <li><strong>4K TVs &amp; largest catalog:</strong> Choose <a href="/premium/">Premium ($16.99/mo · +33K channels · 4K/FHD/HD)</a>.</li>
+            <li><strong>Family with 2–5 screens:</strong> Use our <a href="/watch-iptv-together/">multi-device streaming guide</a>.</li>
+            <li><strong>Want to test first?</strong> <a href={waTrialUrl()} rel="noopener noreferrer" target="_blank">Request a free trial on WhatsApp</a>.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h2>Need to fix a playback issue?</h2>
+          <ul class="mt-1">
+            <li><strong>Freezing or buffering:</strong> Read <a href="/blog/how-to-fix-iptv-buffering-and-improve-streaming-quality/">how to fix IPTV buffering</a>.</li>
+            <li><strong>Missing TV guide:</strong> Read <a href="/blog/iptv-epg-not-working-restore-tv-guide/">how to restore an EPG guide</a>.</li>
+            <li><strong>Playlist will not load:</strong> Read <a href="/blog/iptv-playlist-not-loading-fix-any-device/">fix playlist loading errors</a>.</li>
+            <li><strong>Login rejected:</strong> Read <a href="/blog/fix-iptv-login-errors-invalid-credentials/">fix invalid credential errors</a>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2 class="mt-3">Quick bandwidth &amp; device readiness guide</h2>
+      <p>
+        Choosing the right hardware saves hours of frustration. Firestick 4K Max, Apple TV 4K, Nvidia Shield, and modern Google TV sets offer dedicated H.265 decoding and plenty of memory for large EPG guides. Pair those devices with a wired Ethernet link or 5 GHz Wi-Fi delivering at least 15 Mbps for HD or 25 to 35 Mbps for 4K.
+      </p>
+      <p>
+        Still have a specific question about setup, renewal timing, or multiple screens? Explore all articles in our <a href="/blog/">blog library</a>, search by keyword on the <a href="/search/">search page</a>, or chat directly with our team on <a href={waSupportUrl()} rel="noopener noreferrer" target="_blank">WhatsApp</a>.
+      </p>
+
+      <h2 class="mt-3">Quick-match cheat sheet by streaming device</h2>
+      <p>
+        Use this fast lookup to jump straight from the device sitting in your living room to the matching player app and setup guide:
+      </p>
+      <ul>
+        <li><strong>Amazon Firestick / Fire TV:</strong> Install TiviMate or IPTV Smarters Pro, keep 1 GB free storage, and use a 5 GHz Wi-Fi band or Ethernet adapter. See our <a href="/blog/best-iptv-app-firestick-google-tv-xiaomi-tv-otv/">Firestick &amp; Google TV app guide</a>.</li>
+        <li><strong>Google TV / Android TV / Shield:</strong> Install TiviMate, Sparkle TV, or Kodi directly from Google Play. See our <a href="/blog/best-iptv-player-for-google-tv/">Google TV player guide</a>.</li>
+        <li><strong>Apple TV 4K / iPhone / iPad:</strong> Use UHF, IPTVX, or Smarters Player Lite with hardware HEVC decoding enabled.</li>
+        <li><strong>Samsung Tizen &amp; LG webOS Smart TVs:</strong> Use IBO Player or Smart IPTV—upload playlists through the app dashboard instead of typing long links with the TV remote.</li>
+        <li><strong>Windows / macOS / Linux PC:</strong> Use VLC Media Player for instant M3U playback, Kodi for a full living-room EPG grid, or <a href="/blog/best-iptv-for-bluestacks/">BlueStacks</a> if you prefer Android IPTV apps.</li>
+      </ul>
+
+      <h2 class="mt-3">Common buyer questions answered quickly</h2>
+      <p>
+        Every subscription includes AntiFreeze Technology, TV Guide (EPG), M3U &amp; MAG formats, free live TV and VOD updates, 99% uptime servers, worldwide access, and instant WhatsApp activation. There are zero contracts and zero hidden setup fees. Annual billing drops 1-device cost to $5.42/mo equivalent on Standard ($64.99/year) or $6.67/mo equivalent on Premium ($79.99/year). Families needing simultaneous viewing across multiple rooms can choose 2, 3, 4, or 5 active screens directly inside our <a href="/pricing/">pricing switcher</a>.
+      </p>
+      <p>
+        For the fastest path from question to live stream, start with a free trial on WhatsApp at +1 (209) 755-9199, verify evening playback on your actual television, and review our <a href="/refund-policy/">refund policy</a> and <a href="/about-us/">company facts</a> if you want full clarity before choosing a term.
+      </p>
+
+      <div class="btn-row mt-2">
+        <a class="btn btn-primary" href={waSupportUrl()} rel="noopener noreferrer" target="_blank">
+          Ask Our Team on WhatsApp
+        </a>
+        <a class="btn btn-outline" href="/pricing/">
+          Open Pricing Switcher
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

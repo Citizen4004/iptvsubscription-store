@@ -1,0 +1,117 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import FaqAccordion from '../../components/FaqAccordion.astro';
+import { BLOG_CATEGORIES, SITE, waTrialUrl } from '../../data/site';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const categoryObj = BLOG_CATEGORIES.find((c) => c.slug === post.data.category);
+const categoryName = categoryObj ? categoryObj.name : post.data.category;
+
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Blog', href: '/blog/' },
+  { name: categoryName, href: `/blog/category/${post.data.category}/` },
+  { name: post.data.title },
+];
+
+const related = (await getCollection('blog'))
+  .filter((p) => p.id !== post.id && p.data.category === post.data.category)
+  .slice(0, 3);
+---
+
+<BaseLayout
+  title={post.data.metaTitle}
+  description={post.data.description}
+  canonicalPath={`/blog/${post.id}/`}
+  isBlogPost={true}
+  datePublished={post.data.datePublished}
+  dateModified={post.data.dateModified}
+  breadcrumbs={breadcrumbs}
+  faqs={post.data.faqs}
+>
+  <article class="container article-shell">
+    <span class="eyebrow">
+      <a href={`/blog/category/${post.data.category}/`} style="color: var(--violet);">
+        {categoryName}
+      </a>
+    </span>
+    <h1>{post.data.title}</h1>
+    <div class="article-meta">
+      <span>By {SITE.name}</span>
+      <span>&middot;</span>
+      <span>Published {post.data.datePublished}</span>
+      <span>&middot;</span>
+      <span>Last updated {post.data.dateModified}</span>
+    </div>
+
+    <div class="takeaway-box">
+      <p><strong>Key takeaway:</strong> {post.data.takeaway}</p>
+      <p style="font-size: 0.92rem; color: var(--ink-body); margin-top: 0.4rem;">
+        <strong>Who this guide is for:</strong> {post.data.audience}
+      </p>
+    </div>
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    {post.data.faqs.length > 0 && (
+      <div class="mt-3">
+        <FaqAccordion heading="Frequently asked questions" items={post.data.faqs} openFirst={false} />
+      </div>
+    )}
+
+    {post.data.citations.length > 0 && (
+      <aside class="citations-box" aria-labelledby="sources-heading">
+        <h2 id="sources-heading">Sources and further reading</h2>
+        <ul style="margin-bottom: 0; padding-left: 1.25rem;">
+          {post.data.citations.map((cite) => (
+            <li style="margin-bottom: 0.35rem;">
+              <a href={cite.url} rel="noopener noreferrer" target="_blank">{cite.title}</a>
+              <span class="text-muted"> ({cite.source})</span>
+            </li>
+          ))}
+        </ul>
+      </aside>
+    )}
+
+    <div class="article-cta">
+      <h2 style="font-size: 1.35rem;">Compare Standard and Premium IPTV Plans</h2>
+      <p class="mb-2">
+        Standard includes +17K channels and +100K VODs in FHD &amp; HD from $13.99/mo. Premium includes +33K channels and +120K VODs in 4K, FHD &amp; HD from $16.99/mo. Both support 1 to 5 devices with instant WhatsApp activation.
+      </p>
+      <div class="btn-row">
+        <a class="btn btn-primary btn-sm" href={post.data.ctaHref}>{post.data.ctaLabel}</a>
+        <a class="btn btn-dark btn-sm" href={waTrialUrl()} rel="noopener noreferrer" target="_blank">
+          Request Free Trial
+        </a>
+      </div>
+    </div>
+
+    {related.length > 0 && (
+      <section class="mt-3" aria-labelledby="related-heading">
+        <h2 id="related-heading" style="font-size: 1.35rem;">Related guides in {categoryName}</h2>
+        <div class="grid-3">
+          {related.map((item) => (
+            <article class="card">
+              <h3 style="font-size: 1rem;">
+                <a href={`/blog/${item.id}/`} style="color: var(--ink);">{item.data.title}</a>
+              </h3>
+              <p class="text-muted mb-0" style="font-size: 0.88rem;">{item.data.description}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+    )}
+  </article>
+</BaseLayout>

@@ -1,0 +1,128 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PricingSection from '../components/PricingSection.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import { SITE, PLANS, waPlanUrl, waTrialUrl } from '../data/site';
+
+const title = 'Premium IPTV Plan | +33K Channels & 4K Streaming';
+const description =
+  'Choose the Premium IPTV Subscription with +33K worldwide channels, +120K VODs, 4K/FHD/HD streams, AntiFreeze tech, and instant activation from $16.99/mo.';
+
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Plans', href: '/product/' },
+  { name: 'Premium Plan' },
+];
+
+const faqs = [
+  {
+    question: 'What upgrades do I get with Premium compared to Standard?',
+    answer:
+      'Premium nearly doubles live channel count from +17K to +33K, expands the VOD library from +100K to +120K movies and TV shows, and adds 4K streaming alongside FHD and HD for $3 more per month on the 1-month plan.',
+  },
+  {
+    question: 'What internet speed do I need for 4K channels on Premium?',
+    answer:
+      'Plan for at least 25 to 35 Mbps of steady download speed per active 4K screen. Using wired Ethernet on a Smart TV, Apple TV, or Shield helps avoid Wi-Fi interference during peak live broadcasts.',
+  },
+  {
+    question: 'Can I buy Premium for multiple devices in my house?',
+    answer:
+      'Yes. Premium supports 1 to 5 simultaneous devices across 1, 3, 6, and 12 months. Every device combination has a direct Order via WhatsApp link in the pricing switcher table.',
+  },
+];
+
+const productSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: 'Premium IPTV Subscription',
+  description: PLANS.premium.tagline,
+  brand: { '@type': 'Brand', name: SITE.name },
+  offers: PLANS.premium.durations.map((d) => ({
+    '@type': 'Offer',
+    name: `Premium ${d.duration} (1 Device)`,
+    price: d.prices[0].toFixed(2),
+    priceCurrency: 'USD',
+    availability: 'https://schema.org/InStock',
+    url: `${SITE.domain}/premium/`,
+  })),
+};
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/premium/"
+  breadcrumbs={breadcrumbs}
+  faqs={faqs}
+  extraSchemas={[productSchema]}
+>
+  <section class="section section-tight">
+    <div class="container">
+      <span class="eyebrow">4K, FHD &amp; HD · +33K Channels</span>
+      <h1>Premium IPTV Subscription Plan: 4K Quality and Full Catalog</h1>
+      <div class="takeaway-box">
+        <p>
+          The Premium IPTV Subscription delivers +33K worldwide live channels, +120K movies and TV shows, and 4K, FHD &amp; HD playback starting at $16.99 per month for 1 device, built for US households that own 4K TVs and want our widest channel and VOD catalog.
+        </p>
+      </div>
+      <div class="grid-2 mt-3">
+        <div>
+          <h2>Everything included in Premium</h2>
+          <p>
+            Every Premium plan duration includes the full feature list below with instant WhatsApp activation and ongoing channel and VOD updates at no extra cost.
+          </p>
+          <ul class="feature-list">
+            {PLANS.premium.features.map((f) => (
+              <li>
+                <span class="feature-check" aria-hidden="true">&#10003;</span>
+                <span>{f}</span>
+              </li>
+            ))}
+          </ul>
+          <div class="btn-row mt-2">
+            <a class="btn btn-primary" href={waPlanUrl('12 Months', 'Premium', 1)} rel="noopener noreferrer" target="_blank">
+              Order 12 Months ($79.99)
+            </a>
+            <a class="btn btn-outline" href={waTrialUrl()} rel="noopener noreferrer" target="_blank">
+              Request Free Trial
+            </a>
+          </div>
+        </div>
+        <div class="card-soft">
+          <h2>Why viewers upgrade to Premium</h2>
+          <p>
+            For $1.25 more per month on the annual tier ($6.67/mo vs. $5.42/mo on Standard), Premium adds +16K extra live channels, +20K additional movies and series, and access to 4K feeds where available.
+          </p>
+          <p>
+            Both plans run on our 99% uptime server infrastructure with AntiFreeze Technology and support M3U &amp; MAG formats plus TV Guide (EPG). You can test Premium quality directly on your own television by requesting a free trial first.
+          </p>
+          <p class="mb-0">
+            Want to see the exact numbers next to Standard? Open our <a href="/compare/">plan comparison table</a>, review the <a href="/standard/">Standard plan page</a>, or pick a 4K-capable app on the <a href="/apps/">supported players page</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <PricingSection
+    defaultPlan="premium"
+    heading="Premium & Standard pricing switcher"
+    subheading="Premium is selected by default. Toggle to Standard anytime to compare lower-cost FHD & HD options."
+  />
+
+  <section class="section">
+    <div class="container">
+      <h2>Getting the best 4K playback on Premium</h2>
+      <p>
+        Hardware decoding matters just as much as bandwidth. Devices like Apple TV 4K, Amazon Fire TV Stick 4K Max, Nvidia Shield TV, and newer Google TV sets decode 4K H.265 streams smoothly without frame drops or overheating. If you ever hit buffering during high-traffic broadcasts, try switching player decoders from software to hardware mode or follow our <a href="/blog/how-to-fix-iptv-buffering-and-improve-streaming-quality/">buffering troubleshooting guide</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section-subtle">
+    <div class="container">
+      <FaqAccordion heading="Premium plan questions" items={faqs} />
+    </div>
+  </section>
+</BaseLayout>

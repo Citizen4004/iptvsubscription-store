@@ -1,0 +1,159 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PricingSection from '../components/PricingSection.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import { waTrialUrl } from '../data/site';
+
+const title = 'Compare IPTV Plans | Standard vs Premium Side by Side';
+const description =
+  'Compare Standard (+17K channels, FHD/HD) vs Premium (+33K channels, 4K) IPTV plans across VOD size, pricing, EPG, M3U/MAG support, and device limits.';
+
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Compare Plans' },
+];
+
+const faqs = [
+  {
+    question: 'What is the biggest difference between Standard and Premium?',
+    answer:
+      'Live channel count (+17K vs +33K), VOD count (+100K vs +120K), and maximum stream resolution (FHD & HD vs 4K, FHD & HD). Core reliability features like AntiFreeze Technology, EPG, M3U & MAG support, and instant activation are identical on both.',
+  },
+  {
+    question: 'Which plan is better for a family with 3 to 5 screens?',
+    answer:
+      'Both plans support 1 to 5 devices. Families with at least one 4K living-room TV usually prefer Premium for the extra channels and 4K feeds, while families prioritizing lower annual cost often choose Standard.',
+  },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/compare/"
+  breadcrumbs={breadcrumbs}
+  faqs={faqs}
+>
+  <section class="section section-tight">
+    <div class="container">
+      <span class="eyebrow">Side-by-Side Breakdown</span>
+      <h1>Compare IPTV Plans: Standard vs. Premium</h1>
+      <div class="takeaway-box">
+        <p>
+          This comparison puts Standard and Premium IPTV plans side by side across live channels, VOD counts, resolution, pricing, and simultaneous devices so US buyers can pick the right tier in under a minute.
+        </p>
+      </div>
+
+      <div class="table-scroll mt-3">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Feature</th>
+              <th scope="col">Standard</th>
+              <th scope="col">Premium</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" style="background: transparent;">Worldwide Live Channels</th>
+              <td>+17K Worldwide Channels</td>
+              <td>+33K Worldwide Channels</td>
+            </tr>
+            <tr>
+              <th scope="row" style="background: transparent;">Movies &amp; TV Shows (VOD)</th>
+              <td>+100K Movies and TV Shows</td>
+              <td>+120K Movies and TV Shows</td>
+            </tr>
+            <tr>
+              <th scope="row" style="background: transparent;">Video Quality</th>
+              <td>FHD &amp; HD Channels</td>
+              <td>4K, FHD &amp; HD Channels</td>
+            </tr>
+            <tr>
+              <th scope="row" style="background: transparent;">1 Month (1 Device)</th>
+              <td>$13.99</td>
+              <td>$16.99</td>
+            </tr>
+            <tr>
+              <th scope="row" style="background: transparent;">3 Months (1 Device)</th>
+              <td>$28.99 ($9.66/mo)</td>
+              <td>$34.99 ($11.66/mo)</td>
+            </tr>
+            <tr>
+              <th scope="row" style="background: transparent;">6 Months (1 Device)</th>
+              <td>$44.99 ($7.50/mo)</td>
+              <td>$54.99 ($9.17/mo)</td>
+            </tr>
+            <tr>
+              <th scope="row" style="background: transparent;">12 Months (1 Device)</th>
+              <td>$64.99 ($5.42/mo · BEST VALUE)</td>
+              <td>$79.99 ($6.67/mo · BEST VALUE)</td>
+            </tr>
+            <tr>
+              <th scope="row" style="background: transparent;">Multi-Device Options</th>
+              <td>1 to 5 Devices</td>
+              <td>1 to 5 Devices</td>
+            </tr>
+            <tr>
+              <th scope="row" style="background: transparent;">AntiFreeze Technology</th>
+              <td>Included</td>
+              <td>Included</td>
+            </tr>
+            <tr>
+              <th scope="row" style="background: transparent;">TV Guide (EPG)</th>
+              <td>Included</td>
+              <td>Included</td>
+            </tr>
+            <tr>
+              <th scope="row" style="background: transparent;">Playlist Formats</th>
+              <td>M3U &amp; MAG Format</td>
+              <td>M3U &amp; MAG Format</td>
+            </tr>
+            <tr>
+              <th scope="row" style="background: transparent;">Server Target &amp; Updates</th>
+              <td>99% Uptime · Free TV &amp; VOD Updates</td>
+              <td>99% Uptime · Free TV &amp; VOD Updates</td>
+            </tr>
+            <tr>
+              <th scope="row" style="background: transparent;">Activation</th>
+              <td>Instant Activation via WhatsApp</td>
+              <td>Instant Activation via WhatsApp</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid-2 mt-3">
+        <div class="card">
+          <h2>When Standard makes more sense</h2>
+          <p>
+            Choose Standard if you watch primarily on 1080p screens, want lower annual cost ($64.99 vs $79.99 for 1 device), and still want +17K live channels and +100K movies and shows with EPG and M3U/MAG support. Read full details on the <a href="/standard/">Standard plan page</a>.
+          </p>
+        </div>
+        <div class="card card-accent">
+          <h2>When Premium is worth the upgrade</h2>
+          <p>
+            Choose Premium for 4K resolution, +16K extra live channels, and +20K additional VODs—especially on larger living-room 4K displays where crisp sports and cinema playback stand out. Read full details on the <a href="/premium/">Premium plan page</a>.
+          </p>
+        </div>
+      </div>
+
+      <div class="btn-row mt-3">
+        <a class="btn btn-primary" href={waTrialUrl()} rel="noopener noreferrer" target="_blank">
+          Request Free Trial on WhatsApp
+        </a>
+        <a class="btn btn-outline" href="/pricing/">
+          Open Full Multi-Device Pricing
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <PricingSection defaultPlan="premium" />
+
+  <section class="section">
+    <div class="container">
+      <FaqAccordion heading="Comparison questions" items={faqs} />
+    </div>
+  </section>
+</BaseLayout>

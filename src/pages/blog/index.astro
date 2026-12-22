@@ -1,0 +1,87 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { BLOG_CATEGORIES, SITE, waTrialUrl } from '../../data/site';
+
+const posts = (await getCollection('blog')).sort(
+  (a, b) => new Date(b.data.dateModified).getTime() - new Date(a.data.dateModified).getTime()
+);
+
+const title = 'IPTV Guides, Setup Tutorials & Tips | Blog Library';
+const description =
+  'Read IPTV setup checklists, app comparisons, troubleshooting fixes, and buyer guides written for US viewers using Smart TV, Firestick, and Apple TV.';
+
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Blog' },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/blog/"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section section-tight">
+    <div class="container">
+      <span class="status-pill">
+        <span class="status-dot" aria-hidden="true"></span>
+        {posts.length} Guides Published
+      </span>
+      <h1>IPTV Guides, Device Tutorials, and Troubleshooting Articles</h1>
+      <div class="takeaway-box">
+        <p>
+          This blog hub organizes all IPTV Subscription guides by topic cluster—setup checklists, player apps, troubleshooting, buyer comparisons, and technical explainers—for US viewers getting started or improving stream reliability.
+        </p>
+      </div>
+
+      <div class="category-pills">
+        <a class="category-pill active" href="/blog/">All Guides ({posts.length})</a>
+        {BLOG_CATEGORIES.map((cat) => {
+          const count = posts.filter((p) => p.data.category === cat.slug).length;
+          return (
+            <a class="category-pill" href={`/blog/category/${cat.slug}/`}>
+              {cat.name} ({count})
+            </a>
+          );
+        })}
+      </div>
+
+      <div class="grid-3">
+        {posts.map((post) => (
+          <article class="blog-card">
+            <div class="blog-card-thumb">
+              <span class="status-pill mb-0" style="align-self: flex-start; font-size: 0.72rem;">
+                {post.data.category.replace('-', ' ')}
+              </span>
+              <span style="font-size: 0.85rem; font-weight: 800; color: var(--violet);">
+                {SITE.name}
+              </span>
+            </div>
+            <div class="blog-card-body">
+              <div class="blog-card-meta">
+                Updated {post.data.dateModified} &middot; {post.data.postType === 'mirrored' ? 'Core Guide' : 'In-Depth Guide'}
+              </div>
+              <h2>
+                <a href={`/blog/${post.id}/`} style="color: var(--ink);">{post.data.title}</a>
+              </h2>
+              <p>{post.data.description}</p>
+              <a class="btn btn-dark btn-sm" href={`/blog/${post.id}/`}>Read guide</a>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="article-cta mt-3">
+        <h2 style="font-size: 1.4rem;">Ready to test stream quality on your own screen?</h2>
+        <p class="mb-2">
+          Compare our <a href="/pricing/">Standard and Premium plans</a> or request a free trial over WhatsApp before subscribing.
+        </p>
+        <a class="btn btn-primary btn-sm" href={waTrialUrl()} rel="noopener noreferrer" target="_blank">
+          Request Free Trial on WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

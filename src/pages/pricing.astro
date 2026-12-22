@@ -1,0 +1,148 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PricingSection from '../components/PricingSection.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import { SITE, PLANS, waTrialUrl, waSupportUrl } from '../data/site';
+
+const title = 'IPTV Pricing Plans USA | Standard & Premium Rates';
+const description =
+  'Compare IPTV pricing plans in USD for 1 to 5 devices. Standard starts at $13.99/mo and Premium starts at $16.99/mo with instant WhatsApp activation.';
+
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Pricing' },
+];
+
+const pricingFaqs = [
+  {
+    question: 'Why does the 12-month plan cost less per month?',
+    answer:
+      'Annual billing reduces per-month overhead, which lets us lower the 1-device monthly equivalent to $5.42/mo on Standard ($64.99/year) and $6.67/mo on Premium ($79.99/year). That saves 60% compared with paying month to month.',
+  },
+  {
+    question: 'What is the maximum number of devices on one plan?',
+    answer:
+      'Both Standard and Premium support 1, 2, 3, 4, or 5 simultaneous devices. If your household runs multiple TVs and mobile screens at the same time, pick the matching column in the multi-device pricing table.',
+  },
+  {
+    question: 'Are there any setup fees or cancellation penalties?',
+    answer:
+      'There are zero setup fees and zero long-term contracts. When a duration ends, you decide whether to renew over WhatsApp.',
+  },
+  {
+    question: 'Can I test the channels before buying a 6- or 12-month plan?',
+    answer:
+      'Yes. Request a free trial on WhatsApp first to confirm image quality, EPG loading, and app compatibility on your own internet connection.',
+  },
+];
+
+const offerSchemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: 'Standard IPTV Subscription',
+    provider: { '@id': `${SITE.domain}/#organization` },
+    areaServed: { '@type': 'Country', name: SITE.areaServed },
+    offers: PLANS.standard.durations.map((d) => ({
+      '@type': 'Offer',
+      name: `Standard ${d.duration} (1 Device)`,
+      price: d.prices[0].toFixed(2),
+      priceCurrency: 'USD',
+      availability: 'https://schema.org/InStock',
+      url: `${SITE.domain}/pricing/`,
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: 'Premium IPTV Subscription',
+    provider: { '@id': `${SITE.domain}/#organization` },
+    areaServed: { '@type': 'Country', name: SITE.areaServed },
+    offers: PLANS.premium.durations.map((d) => ({
+      '@type': 'Offer',
+      name: `Premium ${d.duration} (1 Device)`,
+      price: d.prices[0].toFixed(2),
+      priceCurrency: 'USD',
+      availability: 'https://schema.org/InStock',
+      url: `${SITE.domain}/pricing/`,
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/pricing/"
+  breadcrumbs={breadcrumbs}
+  faqs={pricingFaqs}
+  extraSchemas={offerSchemas}
+>
+  <section class="section section-tight">
+    <div class="container">
+      <span class="eyebrow">USD Rates · 1 to 5 Devices</span>
+      <h1>IPTV Pricing Plans for Standard and Premium Tiers</h1>
+      <div class="takeaway-box">
+        <p>
+          This page lists every USD price for IPTV Subscription across 1, 3, 6, and 12 months and 1 to 5 simultaneous screens, written for US viewers who want clear upfront totals before messaging us on WhatsApp.
+        </p>
+      </div>
+      <p>
+        Every plan includes instant activation, TV Guide (EPG), M3U and MAG format support, AntiFreeze Technology, free catalog updates, and 99% uptime servers. Use the toggle below to switch between Standard and Premium without leaving this page.
+      </p>
+      <div class="btn-row mt-2">
+        <a class="btn btn-primary" href={waTrialUrl()} rel="noopener noreferrer" target="_blank">
+          Request a Free Trial
+        </a>
+        <a class="btn btn-outline" href="/compare/">
+          Compare Features Side by Side
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <PricingSection
+    defaultPlan="standard"
+    heading="Choose Standard or Premium IPTV pricing"
+    subheading="Toggle between tiers to inspect 1-device cards and multi-device tables for 1 to 5 concurrent connections."
+  />
+
+  <section class="section">
+    <div class="container">
+      <h2>How should you pick the right duration and device count?</h2>
+      <p>
+        Start with how many screens actually stream at the same hour. A solo viewer or couple watching one living-room TV only needs a 1-device plan. Households where sports run in the family room while kids stream movies on a tablet should pick 2 or 3 devices so streams never bump each other offline.
+      </p>
+      <div class="grid-3 mt-3">
+        <div class="card">
+          <h3>Testing the service</h3>
+          <p class="text-muted mb-0">
+            Request a free trial over WhatsApp or select 1 month ($13.99 Standard / $16.99 Premium) to evaluate peak-hour reliability on your home network.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Seasonal sports viewing</h3>
+          <p class="text-muted mb-0">
+            The 3-month ($28.99 / $34.99) and 6-month ($44.99 / $54.99) plans cut your monthly rate by 25% and 45% without committing a full year.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Best annual value</h3>
+          <p class="text-muted mb-0">
+            Annual billing drops 1-device cost to $5.42/mo on Standard and $6.67/mo on Premium, saving 60% compared with single-month renewals.
+          </p>
+        </div>
+      </div>
+
+      <p class="mt-3">
+        Need help choosing a tier? Review the <a href="/standard/">Standard plan breakdown</a>, inspect the <a href="/premium/">Premium 4K plan details</a>, or check our <a href="/refund-policy/">refund policy</a> before ordering. You can also message support directly on WhatsApp via our <a href={waSupportUrl()} rel="noopener noreferrer" target="_blank">live WhatsApp link</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section-subtle">
+    <div class="container">
+      <FaqAccordion heading="Pricing and billing questions" items={pricingFaqs} />
+    </div>
+  </section>
+</BaseLayout>

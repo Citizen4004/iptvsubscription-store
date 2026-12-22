@@ -1,0 +1,121 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import { waSupportUrl, waTrialUrl } from '../data/site';
+
+const title = 'IPTV Apps & Players | Firestick, Smart TV & Mobile';
+const description =
+  'Find compatible IPTV apps and players for Smart TV, Firestick, Android TV, Apple TV, iOS, Windows, and Mac with M3U and MAG setup guidance.';
+
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'IPTV Apps' },
+];
+
+const faqs = [
+  {
+    question: 'Does IPTV Subscription include its own mandatory player app?',
+    answer:
+      'No. You are free to use the IPTV player app you already prefer as long as it accepts standard M3U playlists, Xtream-style credentials, or MAG portal URLs.',
+  },
+  {
+    question: 'Which player works best on Amazon Firestick and Android TV?',
+    answer:
+      'TiviMate and IPTV Smarters Pro are widely used on Firestick and Android TV because they handle large channel lists, favorites, and EPG grids cleanly with a TV remote.',
+  },
+  {
+    question: 'Can I watch on a laptop or computer without a streaming box?',
+    answer:
+      'Yes. Desktop users can open M3U playlists in VLC Media Player, Kodi, or a compatible desktop IPTV client on Windows, macOS, and Linux.',
+  },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/apps/"
+  breadcrumbs={breadcrumbs}
+  faqs={faqs}
+>
+  <section class="section section-tight">
+    <div class="container">
+      <span class="eyebrow">Device Compatibility</span>
+      <h1>IPTV Apps and Player Options for Every Supported Screen</h1>
+      <div class="takeaway-box">
+        <p>
+          This guide lists dependable IPTV player apps for Smart TVs, Amazon Firestick, Android TV, Apple TV, phones, and computers, written for IPTV Subscription customers who want quick M3U or MAG setup on hardware they already own.
+        </p>
+      </div>
+
+      <p>
+        Choosing the right player matters as much as picking your plan. A well-built app loads large Electronic Program Guide (EPG) files smoothly, switches channels without sluggish menus, and handles hardware decoding properly on 4K streams. Both our <a href="/standard/">Standard plan</a> and <a href="/premium/">Premium plan</a> output standard M3U and MAG formats so you are never locked into one piece of software.
+      </p>
+
+      <div class="grid-3 mt-3">
+        <div class="card">
+          <h2>Firestick &amp; Android TV</h2>
+          <p>
+            <strong>TiviMate IPTV Player</strong> is the top choice for TV remotes thanks to its fast EPG timeline, channel grouping, and custom favorites. <strong>IPTV Smarters Pro</strong> offers a clean layout separating live TV, movies, and series.
+          </p>
+          <p class="mb-0 text-muted">
+            Tip: Always connect Firestick 4K models to 5 GHz Wi-Fi or an Ethernet adapter for stable 4K feeds.
+          </p>
+        </div>
+        <div class="card">
+          <h2>Samsung &amp; LG Smart TVs</h2>
+          <p>
+            On Tizen (Samsung) and webOS (LG), popular choices include <strong>IBO Player</strong>, <strong>SS IPTV</strong>, and <strong>Smart IPTV</strong>. Check your TV app store to confirm regional availability before activating a third-party app license.
+          </p>
+          <p class="mb-0 text-muted">
+            Tip: If an older Smart TV has a slow CPU, adding a $30–$50 streaming stick improves channel zapping dramatically.
+          </p>
+        </div>
+        <div class="card">
+          <h2>Apple TV, iPhone &amp; iPad</h2>
+          <p>
+            Apple hardware pairs well with <strong>UHF</strong>, <strong>IPTVX</strong>, <strong>Smarters Player Lite</strong>, and <strong>GSE Smart IPTV</strong>. These apps support iOS touch gestures, Apple TV remotes, and modern H.265 hardware decoding.
+          </p>
+          <p class="mb-0 text-muted">
+            Tip: Keep background app refresh light during live sports to preserve decoding headroom.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-2 mt-3">
+        <div class="card-soft">
+          <h2>Windows, Mac &amp; Browser Viewing</h2>
+          <p>
+            Desktop and laptop viewers can load an M3U link directly into <strong>VLC Media Player</strong> or <strong>Kodi</strong> (with the PVR IPTV Simple Client add-on). VLC works well for quick testing during a free trial, while Kodi provides a full living-room-style guide interface if you hook a laptop to a monitor or television.
+          </p>
+        </div>
+        <div class="card-soft">
+          <h2>MAG Set-Top Boxes</h2>
+          <p>
+            If you use a dedicated MAG receiver, share your device MAC address when ordering on WhatsApp so our team can provision a MAG portal link. Restart the box once the portal address is entered to download the live channel list and TV Guide automatically.
+          </p>
+        </div>
+      </div>
+
+      <h2 class="mt-3">How to test your player app before committing</h2>
+      <p>
+        Install your chosen player first, confirm your internet speed meets at least 15 Mbps for HD or 25 to 35 Mbps for 4K, and request a trial line on WhatsApp. Testing lets you verify remote navigation, audio sync, and EPG loading right on your own television. For step-by-step troubleshooting, browse our <a href="/blog/best-iptv-apps-for-smart-tv-android-tv-and-firestick/">app comparison article</a> and our <a href="/blog/iptv-subscription-setup-checklist/">IPTV setup checklist</a>.
+      </p>
+
+      <div class="btn-row mt-2">
+        <a class="btn btn-primary" href={waTrialUrl()} rel="noopener noreferrer" target="_blank">
+          Request Free Trial for Your App
+        </a>
+        <a class="btn btn-outline" href={waSupportUrl()} rel="noopener noreferrer" target="_blank">
+          Ask Which App Fits Your Device
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-subtle">
+    <div class="container">
+      <FaqAccordion heading="IPTV app compatibility questions" items={faqs} />
+    </div>
+  </section>
+</BaseLayout>

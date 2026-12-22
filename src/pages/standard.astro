@@ -1,0 +1,131 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PricingSection from '../components/PricingSection.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import { SITE, PLANS, waPlanUrl, waTrialUrl } from '../data/site';
+
+const title = 'Standard IPTV Plan | +17K Live Channels & +100K VODs';
+const description =
+  'Get the Standard IPTV Subscription with +17K worldwide channels, +100K movies and TV shows, FHD & HD streams, EPG, and M3U/MAG support from $13.99/mo.';
+
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Plans', href: '/product/' },
+  { name: 'Standard Plan' },
+];
+
+const faqs = [
+  {
+    question: 'Does the Standard plan include 4K channels?',
+    answer:
+      'Standard delivers FHD & HD quality channels across +17K live channels and +100K VOD titles. If you specifically want 4K feeds plus +33K live channels, choose the Premium plan.',
+  },
+  {
+    question: 'Are updates to channels and movies included free?',
+    answer:
+      'Yes. Free updates to both live TV channels and the VOD library are included automatically on every Standard duration and device count.',
+  },
+  {
+    question: 'Can I use Standard on a Firestick or Smart TV?',
+    answer:
+      'Yes. Standard works with M3U playlists and MAG portals across Amazon Firestick, Android TV, Google TV, Samsung and LG Smart TVs, Apple TV, phones, and computers.',
+  },
+];
+
+const productSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: 'Standard IPTV Subscription',
+  description: PLANS.standard.tagline,
+  brand: { '@type': 'Brand', name: SITE.name },
+  offers: PLANS.standard.durations.map((d) => ({
+    '@type': 'Offer',
+    name: `Standard ${d.duration} (1 Device)`,
+    price: d.prices[0].toFixed(2),
+    priceCurrency: 'USD',
+    availability: 'https://schema.org/InStock',
+    url: `${SITE.domain}/standard/`,
+  })),
+};
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/standard/"
+  breadcrumbs={breadcrumbs}
+  faqs={faqs}
+  extraSchemas={[productSchema]}
+>
+  <section class="section section-tight">
+    <div class="container">
+      <span class="eyebrow">FHD &amp; HD · +17K Channels</span>
+      <h1>Standard IPTV Subscription Plan: Features and Pricing</h1>
+      <div class="takeaway-box">
+        <p>
+          The Standard IPTV Subscription gives US viewers +17K worldwide live channels, +100K movies and TV shows, FHD &amp; HD quality, and AntiFreeze servers starting at $13.99 per month for 1 device, suited for households that want reliable everyday viewing without paying extra for 4K feeds.
+        </p>
+      </div>
+      <div class="grid-2 mt-3">
+        <div>
+          <h2>What is included in every Standard subscription?</h2>
+          <p>
+            Every Standard term—1, 3, 6, or 12 months—ships with the exact same feature set regardless of whether you order 1 screen or 5 screens. There are no locked add-on packs or surprise EPG charges.
+          </p>
+          <ul class="feature-list">
+            {PLANS.standard.features.map((f) => (
+              <li>
+                <span class="feature-check" aria-hidden="true">&#10003;</span>
+                <span>{f}</span>
+              </li>
+            ))}
+          </ul>
+          <div class="btn-row mt-2">
+            <a class="btn btn-primary" href={waPlanUrl('12 Months', 'Standard', 1)} rel="noopener noreferrer" target="_blank">
+              Order 12 Months ($64.99)
+            </a>
+            <a class="btn btn-outline" href={waTrialUrl()} rel="noopener noreferrer" target="_blank">
+              Try Free First
+            </a>
+          </div>
+        </div>
+        <div class="card-soft">
+          <h2>Who should choose Standard over Premium?</h2>
+          <p>
+            Standard is the practical fit if most of your screens are 1080p TVs, laptops, tablets, or secondary bedroom sets where FHD and HD look crisp and consume less bandwidth than 4K.
+          </p>
+          <p>
+            With +17K worldwide channels and +100K on-demand movies and series, Standard already covers major entertainment, news, family, and sports categories. You also keep full access to the TV Guide (EPG) and M3U &amp; MAG format compatibility.
+          </p>
+          <p class="mb-0">
+            Want to compare against our largest lineup? Check the <a href="/premium/">Premium IPTV plan</a>, review the <a href="/compare/">full side-by-side comparison</a>, or install a recommended player from our <a href="/apps/">IPTV apps page</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <PricingSection
+    defaultPlan="standard"
+    heading="Standard & Premium pricing switcher"
+    subheading="Standard is active by default. Switch to Premium anytime to inspect 4K rates across 1 to 5 devices."
+  />
+
+  <section class="section">
+    <div class="container">
+      <h2>Recommended setup tips for Standard FHD &amp; HD streams</h2>
+      <p>
+        For consistent 1080p playback, connect your TV or streaming box via Ethernet whenever possible, or keep it on a 5 GHz Wi-Fi band with at least 15 Mbps of steady throughput. Close unused background downloads on the same router before live events, and refresh your EPG once a week inside your player app.
+      </p>
+      <p>
+        If you plan to run streams in multiple rooms simultaneously, pick 2 to 5 devices from the table above so each screen gets its own connection slot. See our <a href="/watch-iptv-together/">multi-device streaming guide</a> for tips on organizing household playlists.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section-subtle">
+    <div class="container">
+      <FaqAccordion heading="Standard plan questions" items={faqs} />
+    </div>
+  </section>
+</BaseLayout>

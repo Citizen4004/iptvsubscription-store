@@ -1,0 +1,102 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PricingSection from '../components/PricingSection.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import { waSupportUrl, waTrialUrl } from '../data/site';
+
+const title = 'Watch IPTV Together | Multi-Device Plans Up to 5 Screens';
+const description =
+  'Stream IPTV together across 2 to 5 simultaneous devices for households and families. Compare Standard and Premium multi-device rates in USD.';
+
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Watch IPTV Together' },
+];
+
+const faqs = [
+  {
+    question: 'What happens if two people watch on a 1-device plan at the same time?',
+    answer:
+      'A 1-device plan permits one active stream at a time. Opening a second stream simultaneously will interrupt playback or trigger connection errors. Choose 2 to 5 devices whenever more than one screen watches concurrently.',
+  },
+  {
+    question: 'Can different devices use different IPTV player apps?',
+    answer:
+      'Yes. One household member can watch on a Firestick with TiviMate while another streams on an iPhone with IPTVX or on a laptop with VLC.',
+  },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/watch-iptv-together/"
+  breadcrumbs={breadcrumbs}
+  faqs={faqs}
+>
+  <section class="section section-tight">
+    <div class="container">
+      <span class="eyebrow">2 to 5 Simultaneous Screens</span>
+      <h1>Watch IPTV Together Across Multiple Devices in Your Home</h1>
+      <div class="takeaway-box">
+        <p>
+          This page explains how multi-device IPTV Subscription plans work for US families and shared households that want 2, 3, 4, or 5 screens streaming live TV and movies simultaneously without getting kicked offline.
+        </p>
+      </div>
+
+      <p>
+        Watching live sports in the living room while someone else finishes a movie in the bedroom or catches the news on a tablet requires dedicated concurrent connections. Instead of juggling separate subscriptions, both <a href="/standard/">Standard</a> and <a href="/premium/">Premium</a> let you scale from 1 up to 5 active devices on one account at discounted per-screen rates.
+      </p>
+
+      <div class="grid-3 mt-3">
+        <div class="card">
+          <h2>Couples &amp; Small Homes (2 Devices)</h2>
+          <p class="text-muted mb-0">
+            Ideal for a main Smart TV plus a bedroom set or mobile device. Starts at $24.99/mo on Standard or $27.99/mo on Premium, saving compared with buying two single lines.
+          </p>
+        </div>
+        <div class="card">
+          <h2>Growing Families (3–4 Devices)</h2>
+          <p class="text-muted mb-0">
+            Covers multiple living spaces, kids’ rooms, and a traveling laptop or tablet so nobody has to wait for another person to stop streaming before opening the guide.
+          </p>
+        </div>
+        <div class="card">
+          <h2>Large Households (5 Devices)</h2>
+          <p class="text-muted mb-0">
+            Our highest tier supports five simultaneous streams at $184.99/year on Standard or $224.99/year on Premium—averaging under $3.75 per screen per month on Premium annual billing.
+          </p>
+        </div>
+      </div>
+
+      <h2 class="mt-3">Network planning tips for multi-screen streaming</h2>
+      <p>
+        Each HD stream pulls roughly 8 to 15 Mbps, while a 4K stream uses 20 to 35 Mbps. A household running three simultaneous HD streams should have a reliable 50 Mbps broadband connection, and five screens mixing 4K and HD will feel smoothest on 100 Mbps or faster fiber or cable internet. Placing primary TVs on Ethernet frees Wi-Fi airtime for phones and tablets.
+      </p>
+      <p>
+        Need to check which player apps work best across mixed Android, Apple, and Smart TV hardware? Visit our <a href="/apps/">supported apps guide</a>, or message us directly on <a href={waSupportUrl()} rel="noopener noreferrer" target="_blank">WhatsApp</a> to configure your multi-device subscription.
+      </p>
+
+      <div class="btn-row mt-2">
+        <a class="btn btn-primary" href={waTrialUrl()} rel="noopener noreferrer" target="_blank">
+          Test With a Free Trial
+        </a>
+        <a class="btn btn-outline" href="/pricing/">
+          View All Multi-Device Rates
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <PricingSection
+    defaultPlan="standard"
+    heading="Compare multi-device rates (1 to 5 screens)"
+    subheading="Use the Standard/Premium toggle below and click Order via WhatsApp inside the exact screen-count column you need."
+  />
+
+  <section class="section">
+    <div class="container">
+      <FaqAccordion heading="Multi-device viewing questions" items={faqs} />
+    </div>
+  </section>
+</BaseLayout>

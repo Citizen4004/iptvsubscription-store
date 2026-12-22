@@ -1,0 +1,355 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PricingSection from '../components/PricingSection.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import { SITE, PLANS, waTrialUrl, waSupportUrl } from '../data/site';
+
+const allPosts = (await getCollection('blog')).sort(
+  (a, b) => new Date(b.data.dateModified).getTime() - new Date(a.data.dateModified).getTime()
+);
+const recentPosts = allPosts.slice(0, 3);
+
+const title = 'IPTV Subscription Plans USA | Instant WhatsApp Activation';
+const description =
+  'Compare Standard and Premium IPTV subscription plans for US viewers with instant WhatsApp activation, M3U and MAG support, 4K streams, and a free trial.';
+
+const homeFaqs = [
+  {
+    question: 'What is included in the Standard and Premium IPTV Subscription plans?',
+    answer:
+      'Standard includes +17K worldwide channels and +100K movies and TV shows in FHD & HD starting at $13.99 for 1 month. Premium includes +33K worldwide channels and +120K movies and TV shows in 4K, FHD & HD starting at $16.99 for 1 month. Both include AntiFreeze Technology, TV Guide (EPG), M3U & MAG format support, free catalog updates, and instant activation.',
+  },
+  {
+    question: 'How do I request a free trial before paying?',
+    answer:
+      'Click any Free Trial button on the site to open WhatsApp with a pre-filled trial request message. Our team replies with test credentials so you can verify stream stability, channel categories, and app compatibility on your own device first.',
+  },
+  {
+    question: 'How many devices can I use at the same time?',
+    answer:
+      'You can configure either Standard or Premium for 1, 2, 3, 4, or 5 simultaneous devices. Choose your screen count inside the pricing switcher table on the homepage or the pricing page to see the exact USD total.',
+  },
+  {
+    question: 'Which IPTV apps and devices work with this service?',
+    answer:
+      'Subscriptions run on Smart TVs (Samsung, LG, Android TV, Google TV), Amazon Firestick, Apple TV, iOS and Android phones, Windows and Mac computers, and MAG set-top boxes using M3U playlists or MAG portal credentials.',
+  },
+  {
+    question: 'How fast is activation after ordering on WhatsApp?',
+    answer:
+      'Orders are confirmed directly over WhatsApp at +1 (209) 755-9199 with instant activation once confirmed. You receive your playlist link or portal login along with concise setup instructions.',
+  },
+  {
+    question: 'Do I have to sign a long-term contract?',
+    answer:
+      'No. You can start with a 1-month plan to keep things flexible or choose 3, 6, or 12 months for lower per-month pricing. The 12-month tier offers the lowest monthly equivalent at $5.42/mo on Standard and $6.67/mo on Premium.',
+  },
+  {
+    question: 'What internet speed is recommended for smooth 4K and HD playback?',
+    answer:
+      'For HD channels, a steady 15 Mbps connection works comfortably. For 4K streams on the Premium plan, aim for 25 to 35 Mbps on a wired Ethernet link or strong 5 GHz Wi-Fi signal.',
+  },
+  {
+    question: 'How do I contact customer support if a channel buffers or fails to load?',
+    answer:
+      'WhatsApp is our sole support channel. Message us at +1 (209) 755-9199 using any support button on this website, share your player app and device type, and our team will troubleshoot directly with you.',
+  },
+  {
+    question: 'Does IPTV Subscription include an Electronic Program Guide (EPG)?',
+    answer:
+      'Yes. Both Standard and Premium include TV Guide (EPG) data so you can browse live schedules and upcoming broadcasts directly inside compatible IPTV players.',
+  },
+  {
+    question: 'Can I upgrade from Standard to Premium later?',
+    answer:
+      'Yes. Reach out on WhatsApp with your active subscription details and our team can switch your account to Premium whenever you want more channels, extra VOD titles, or 4K feeds.',
+  },
+];
+
+const serviceSchema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: 'Standard IPTV Subscription',
+    serviceType: 'IPTV Streaming Subscription',
+    provider: { '@id': `${SITE.domain}/#organization` },
+    areaServed: { '@type': 'Country', name: SITE.areaServed },
+    description: PLANS.standard.tagline,
+    offers: PLANS.standard.durations.map((d) => ({
+      '@type': 'Offer',
+      name: `Standard ${d.duration} (1 Device)`,
+      price: d.prices[0].toFixed(2),
+      priceCurrency: 'USD',
+      availability: 'https://schema.org/InStock',
+      url: `${SITE.domain}/standard/`,
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: 'Premium IPTV Subscription',
+    serviceType: 'IPTV Streaming Subscription',
+    provider: { '@id': `${SITE.domain}/#organization` },
+    areaServed: { '@type': 'Country', name: SITE.areaServed },
+    description: PLANS.premium.tagline,
+    offers: PLANS.premium.durations.map((d) => ({
+      '@type': 'Offer',
+      name: `Premium ${d.duration} (1 Device)`,
+      price: d.prices[0].toFixed(2),
+      priceCurrency: 'USD',
+      availability: 'https://schema.org/InStock',
+      url: `${SITE.domain}/premium/`,
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/"
+  isHome={true}
+  faqs={homeFaqs}
+  extraSchemas={serviceSchema}
+>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="status-pill">
+          <span class="status-dot" aria-hidden="true"></span>
+          Instant Activation &middot; Free Trial Available
+        </span>
+        <h1>IPTV Subscription Plans Built for US Viewers</h1>
+        <div class="takeaway-box">
+          <p>
+            IPTV Subscription provides Standard (+17K channels, +100K VODs, FHD/HD) and Premium (+33K channels, +120K VODs, 4K/FHD/HD) streaming plans for US households that want flexible monthly or annual access across 1 to 5 devices via WhatsApp.
+          </p>
+        </div>
+        <p class="hero-lead">
+          Pick your duration, test playback with a free trial first, and load your M3U playlist or MAG portal on Smart TV, Firestick, Android TV, Apple TV, or mobile in minutes.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href={waTrialUrl()} rel="noopener noreferrer" target="_blank">
+            Get a Free Trial on WhatsApp
+          </a>
+          <a class="btn btn-outline" href="#pricing">
+            Compare Plans &amp; Prices
+          </a>
+        </div>
+      </div>
+
+      <div class="benefit-stack">
+        <div class="benefit-card">
+          <h3>Two straightforward tiers</h3>
+          <p>
+            Standard starts at $13.99/mo for FHD &amp; HD viewing. Premium starts at $16.99/mo with 4K quality and a larger live and on-demand catalog.
+          </p>
+        </div>
+        <div class="benefit-card">
+          <h3>1 to 5 simultaneous devices</h3>
+          <p>
+            Run one screen in a bedroom or cover up to five screens across the household with transparent multi-device USD pricing inside one switcher.
+          </p>
+        </div>
+        <div class="benefit-card">
+          <h3>Direct WhatsApp onboarding</h3>
+          <p>
+            Every order, trial request, and setup question goes straight to +1 (209) 755-9199 with no cluttered forms or waiting tickets.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <PricingSection defaultPlan="standard" />
+
+  <section class="section">
+    <div class="container">
+      <div class="search-band">
+        <div>
+          <span class="eyebrow">Guide &amp; Feature Search</span>
+          <h2>Find setup guides, apps, and answers fast</h2>
+          <p class="text-muted mb-0">
+            Search across our library of IPTV device tutorials, buffering fixes, EPG tips, and plan comparisons before you pick a subscription.
+          </p>
+        </div>
+        <form class="search-form-card" action="/search/" method="get" role="search">
+          <label for="home-search" class="visually-hidden">Search IPTV guides and plans</label>
+          <input
+            id="home-search"
+            class="search-input"
+            type="search"
+            name="q"
+            placeholder="Try: Firestick setup, buffering, EPG, 4K..."
+          />
+          <button type="submit" class="search-btn">Search</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-subtle">
+    <div class="container">
+      <div class="setup-box">
+        <div>
+          <span class="eyebrow">Quick Onboarding</span>
+          <h2>How do you start streaming with IPTV Subscription?</h2>
+          <p>
+            Activation takes three simple steps over WhatsApp. Whether you already use TiviMate, IPTV Smarters Pro, or a MAG receiver, our team sends the exact credentials formatted for your player.
+          </p>
+          <p class="text-muted">
+            New to IPTV? Read our <a href="/apps/">supported IPTV apps guide</a> or compare both tiers on the <a href="/compare/">Standard vs. Premium comparison page</a>.
+          </p>
+          <div class="btn-row mt-2">
+            <a class="btn btn-primary" href={waTrialUrl()} rel="noopener noreferrer" target="_blank">
+              Request Trial
+            </a>
+            <a class="btn btn-dark" href="/signup/">
+              Read Activation Steps
+            </a>
+            <a class="btn btn-outline" href={waSupportUrl()} rel="noopener noreferrer" target="_blank">
+              Ask a Question
+            </a>
+          </div>
+        </div>
+
+        <div class="step-list">
+          <div class="step-card">
+            <span class="step-num" aria-hidden="true">1</span>
+            <div>
+              <h3 style="margin-bottom: 0.25rem;">Select a plan or free trial</h3>
+              <p class="text-muted mb-0" style="font-size: 0.92rem;">
+                Tap any plan button or the Free Trial CTA to open WhatsApp with your exact duration and screen count pre-filled.
+              </p>
+            </div>
+          </div>
+          <div class="step-card">
+            <span class="step-num" aria-hidden="true">2</span>
+            <div>
+              <h3 style="margin-bottom: 0.25rem;">Receive M3U or MAG details</h3>
+              <p class="text-muted mb-0" style="font-size: 0.92rem;">
+                Our team activates your account and shares your playlist link, EPG source, or portal credentials directly in the chat.
+              </p>
+            </div>
+          </div>
+          <div class="step-card">
+            <span class="step-num" aria-hidden="true">3</span>
+            <div>
+              <h3 style="margin-bottom: 0.25rem;">Load your app and watch</h3>
+              <p class="text-muted mb-0" style="font-size: 0.92rem;">
+                Enter the details in your IPTV player on Smart TV, Firestick, Apple TV, phone, or laptop and begin watching live channels and VODs.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="service-specifications" aria-labelledby="ai-citation-heading">
+    <div class="container">
+      <div class="citation-section">
+        <span class="eyebrow">Service Overview &amp; Specifications</span>
+        <h2 id="ai-citation-heading">IPTV Subscription entity facts for US viewers</h2>
+        <p>
+          IPTV Subscription (iptvsubscription.store) is a US-focused Internet Protocol Television subscription provider offering two fixed-tier plans, Standard and Premium, with direct WhatsApp ordering, instant activation, and support for 1 to 5 simultaneous devices.
+        </p>
+
+        <ul class="citation-bullets">
+          <li><strong>Coverage:</strong> Standard includes +17K worldwide live channels and +100K movies and TV shows; Premium includes +33K worldwide live channels and +120K movies and TV shows.</li>
+          <li><strong>Video quality:</strong> Standard delivers FHD &amp; HD streams; Premium delivers 4K, FHD &amp; HD streams with AntiFreeze Technology and 99% uptime servers.</li>
+          <li><strong>Formats &amp; guide:</strong> Both plans include M3U &amp; MAG format support, TV Guide (EPG), and free catalog updates for live TV and VODs.</li>
+          <li><strong>Devices:</strong> Supports 1 to 5 concurrent devices per subscription across Smart TVs, Firestick, Android TV, Apple TV, mobile devices, computers, and MAG boxes.</li>
+          <li><strong>Support channel:</strong> All orders, free trial requests, and troubleshooting inquiries run through WhatsApp at +1 (209) 755-9199.</li>
+        </ul>
+
+        <dl class="spec-grid">
+          <div class="spec-item">
+            <dt>Business Name</dt>
+            <dd>{SITE.name}</dd>
+          </div>
+          <div class="spec-item">
+            <dt>Target Market</dt>
+            <dd>{SITE.areaServed} (USD)</dd>
+          </div>
+          <div class="spec-item">
+            <dt>Standard Plan (1 Mo / 12 Mo)</dt>
+            <dd>$13.99 / $64.99 (1 device)</dd>
+          </div>
+          <div class="spec-item">
+            <dt>Premium Plan (1 Mo / 12 Mo)</dt>
+            <dd>$16.99 / $79.99 (1 device)</dd>
+          </div>
+          <div class="spec-item">
+            <dt>Simultaneous Screens</dt>
+            <dd>1 to 5 devices</dd>
+          </div>
+          <div class="spec-item">
+            <dt>Supported Formats</dt>
+            <dd>M3U, MAG, EPG included</dd>
+          </div>
+          <div class="spec-item">
+            <dt>Free Trial</dt>
+            <dd>Available via WhatsApp</dd>
+          </div>
+          <div class="spec-item">
+            <dt>Server Target</dt>
+            <dd>99% Uptime, AntiFreeze Tech</dd>
+          </div>
+          <div class="spec-item">
+            <dt>Support Number</dt>
+            <dd>{SITE.phoneDisplay}</dd>
+          </div>
+        </dl>
+
+        <p class="citation-updated">
+          Last updated: {SITE.lastUpdated}. For full multi-device pricing tables, visit <a href="/pricing/">the pricing page</a> or <a href="/about-us/">our company overview</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  {recentPosts.length > 0 && (
+    <section class="section section-subtle">
+      <div class="container">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1rem; margin-bottom: 1.75rem;">
+          <div>
+            <span class="eyebrow">Guides &amp; Tutorials</span>
+            <h2 class="mb-0">Latest IPTV setup and troubleshooting guides</h2>
+          </div>
+          <a class="btn btn-outline btn-sm" href="/blog/">View all guides &rarr;</a>
+        </div>
+
+        <div class="grid-3">
+          {recentPosts.map((post) => (
+            <article class="blog-card">
+              <div class="blog-card-thumb">
+                <span class="status-pill mb-0" style="align-self: flex-start;">
+                  {post.data.category.replace('-', ' ')}
+                </span>
+                <span style="font-size: 0.85rem; font-weight: 700; color: var(--violet);">
+                  {SITE.name} Guide
+                </span>
+              </div>
+              <div class="blog-card-body">
+                <div class="blog-card-meta">Updated {post.data.dateModified}</div>
+                <h3>
+                  <a href={`/blog/${post.id}/`} style="color: var(--ink);">{post.data.title}</a>
+                </h3>
+                <p>{post.data.description}</p>
+                <a class="btn btn-dark btn-sm" href={`/blog/${post.id}/`}>Read guide</a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section">
+    <div class="container">
+      <FaqAccordion heading="Frequently asked questions about IPTV Subscription" items={homeFaqs} />
+    </div>
+  </section>
+</BaseLayout>

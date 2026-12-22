@@ -1,0 +1,27 @@
+# IPTV Subscription
+
+> IPTV Subscription (iptvsubscription.store) offers Standard (+17K live channels, +100K VODs, FHD/HD) and Premium (+33K live channels, +120K VODs, 4K/FHD/HD) IPTV plans for US viewers with instant WhatsApp activation, M3U & MAG support, AntiFreeze servers, and a free trial.
+
+All orders, free trials, and support requests are handled directly via WhatsApp at +1 (209) 755-9199.
+
+## Core Pages
+- [Home](https://iptvsubscription.store/): Overview of IPTV Subscription plans, instant activation, smart channel guide search, setup steps, AI-citation specifications, and FAQ.
+- [Pricing Plans](https://iptvsubscription.store/pricing/): Standard and Premium IPTV plans from 1 month to 12 months with 1 to 5 device pricing and direct WhatsApp ordering.
+- [Standard Plan](https://iptvsubscription.store/standard/): +17K worldwide channels, +100K movies and TV shows, FHD & HD quality, starting at $13.99/month.
+- [Premium Plan](https://iptvsubscription.store/premium/): +33K worldwide channels, +120K movies and TV shows, 4K, FHD & HD quality, starting at $16.99/month.
+- [Compare Plans](https://iptvsubscription.store/compare/): Side-by-side comparison of Standard vs. Premium IPTV subscriptions.
+- [Products Overview](https://iptvsubscription.store/product/): Breakdown of both IPTV subscription tiers, formats, and device compatibility.
+- [Supported Apps & Players](https://iptvsubscription.store/apps/): Recommended IPTV player apps for Smart TV, Firestick, Android TV, Apple TV, iOS, and desktop.
+- [Watch IPTV Together](https://iptvsubscription.store/watch-iptv-together/): How households can stream across 2 to 5 devices simultaneously with multi-device plans.
+- [About IPTV Subscription](https://iptvsubscription.store/about-us/): Company overview, target market (United States), service details, and support process.
+- [Refund Policy](https://iptvsubscription.store/refund-policy/): Clear cancellation, trial evaluation, and refund terms.
+- [Support & Live Chat](https://iptvsubscription.store/chat/): Direct WhatsApp support hub for setup help, activation, and troubleshooting.
+- [Get Started](https://iptvsubscription.store/signup/): Step-by-step guide to starting a free trial or activating a plan over WhatsApp.
+- [Search Guides](https://iptvsubscription.store/search/): Search IPTV guides, player setups, troubleshooting tutorials, and plan comparisons.
+- [Affiliate Program](https://iptvsubscription.store/affiliate/): Partner and referral overview with WhatsApp onboarding.
+- [IPTV Guide Assistant](https://iptvsubscription.store/ai/): Interactive quick-answer hub for choosing a plan, app, or troubleshooting fix.
+- [Blog & Guides Hub](https://iptvsubscription.store/blog/): Setup tutorials, device guides, comparisons, and troubleshooting articles.
+
+## Optional
+- [Sitemap](https://iptvsubscription.store/sitemap.xml): XML sitemap index.
+- [Robots](https://iptvsubscription.store/robots.txt): Search and AI crawler policy.
