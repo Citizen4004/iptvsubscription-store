@@ -259,8 +259,8 @@ Evidence used: `REFERENCE-AUDIT.md` (full 34-page live audit), `reference-main-k
 - [x] WhatsApp-only contact verified: **0 `mailto:` links**, **0 contact forms**, **0 wrong `wa.me` numbers**
 - [x] Single Standard/Premium pricing switcher; multi-device table stops at 5 devices
 - [x] 404 page exists (`/404.html`)
-- [ ] HTTPS enforced, GSC + GA4 connected, live domain deployed (requires production hosting)
-- [x] Lighthouse audit passed (all categories >= 90 on homepage `http://localhost:4329/`): **Performance 97 | Accessibility 95 | Best Practices 100 | SEO 100**
+- [ ] HTTPS enforced, GSC + GA4 connected, live domain deployed (requires production hosting) — **Live HTTPS (`301` HTTP→HTTPS & `www`→apex) + GitHub Pages deployed (`https://iptvsubscription.store/`). Live Lighthouse: 100 / 95 / 100 / 100. 63/63 sitemap URLs HTTP 200. Pending: Google Search Console verification/sitemap submission + GA4 Measurement ID (`G-XXXXXXXXXX`).**
+- [x] Lighthouse audit passed (all categories >= 90 on live `https://iptvsubscription.store/`): **Performance 100 | Accessibility 95 | Best Practices 100 | SEO 100**
 
 ## 5. Scaled Content Abuse Mitigation & Staggered Indexing Plan
 

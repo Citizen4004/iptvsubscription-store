@@ -7,7 +7,7 @@ export const SITE = {
   currency: 'USD',
   phoneDisplay: '+1 (209) 755-9199',
   whatsappDigits: '12097559199',
-  email: 'contatc@iptvsubscription.store',
+  email: 'contact@iptvsubscription.store',
   lastUpdated: new Date().toISOString().slice(0, 10),
   description:
     'IPTV Subscription offers Standard and Premium live TV and VOD plans for US viewers with instant WhatsApp activation, M3U and MAG format support, AntiFreeze servers, and a free trial.',
