@@ -3,6 +3,7 @@ import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import FaqAccordion from '../../components/FaqAccordion.astro';
 import { BLOG_CATEGORIES, SITE, waTrialUrl } from '../../data/site';
+import { ACTIVE_MAX_WAVE, WAVE_1_SLUGS } from '../../data/indexing-waves';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog');
@@ -16,6 +17,8 @@ const { post } = Astro.props;
 const { Content } = await render(post);
 const categoryObj = BLOG_CATEGORIES.find((c) => c.slug === post.data.category);
 const categoryName = categoryObj ? categoryObj.name : post.data.category;
+
+const isHeldBackWave = ACTIVE_MAX_WAVE < 4 && !WAVE_1_SLUGS.has(post.id);
 
 const breadcrumbs = [
   { name: 'Home', href: '/' },
@@ -38,6 +41,7 @@ const related = (await getCollection('blog'))
   dateModified={post.data.dateModified}
   breadcrumbs={breadcrumbs}
   faqs={post.data.faqs}
+  noindex={isHeldBackWave}
 >
   <article class="container article-shell">
     <span class="eyebrow">

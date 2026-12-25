@@ -14,7 +14,6 @@ const CORE_PATHS = [
   '/refund-policy/',
   '/chat/',
   '/signup/',
-  '/search/',
   '/affiliate/',
   '/ai/',
   '/blog/',
